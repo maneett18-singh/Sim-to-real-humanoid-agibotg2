@@ -1,0 +1,700 @@
+{
+  "id": "outer_size_00_original",
+  "definition": {
+    "family": "original",
+    "span_scale": 0.825,
+    "height_scale": 0.825,
+    "seed": 1000042,
+    "xy_offset_m": [
+      0.05,
+      -0.04
+    ],
+    "yaw_offset_deg": -10
+  },
+  "scene_config": {
+    "task": {
+      "name": "g2_idp3_loaded_bin_lift",
+      "runtime": "output/g2_loaded_bin_lift_20261107/runtime",
+      "image": "geniesim-autocollect-isaac6:accessible",
+      "assets_root": "../GenieSimAssets",
+      "lift_height_m": 0.2,
+      "approach_clearance_m": 0.1,
+      "descend_duration_s": 2.5,
+      "lift_duration_s": 4.0,
+      "hold_duration_s": 1.0,
+      "settle_duration_s": 2.0,
+      "grasp_x_offset_m": -0.06,
+      "grasp_pitch_deg": -5.0,
+      "grasp_wall_y_m": 0.2895,
+      "grasp_below_rim_m": 0.03,
+      "joint_velocity_limit_rad_s": 1.0,
+      "joint_acceleration_limit_rad_s2": 2.0,
+      "joint_jerk_limit_rad_s3": 15.0,
+      "maximum_segment_duration_s": 30.0,
+      "worker_timeout_s": 7200,
+      "minimum_free_disk_gb": 5
+    },
+    "bin": {
+      "position_m": [
+        0.11,
+        -0.04,
+        0.746
+      ],
+      "xy_variation_m": [
+        0,
+        0
+      ],
+      "yaw_deg": 90.0,
+      "yaw_variation_deg": 0,
+      "mass_kg": 1.0,
+      "families": [
+        "original",
+        "nvidia"
+      ],
+      "span_scale_range": [
+        0.825,
+        0.825
+      ],
+      "height_scale_range": [
+        0.825,
+        0.825
+      ],
+      "mass_range_kg": [
+        1.0,
+        1.0
+      ]
+    },
+    "parts": {
+      "count": [
+        4,
+        4
+      ],
+      "mass_kg": 0.04,
+      "placement_jitter_m": 0.005,
+      "yaw_deg": [
+        0,
+        360
+      ]
+    },
+    "robot_start": {
+      "arm_variation_deg": 0,
+      "head_variation_deg": 0,
+      "max_start_trials": 32
+    },
+    "appearance": {
+      "bin_colors": [
+        [
+          0.6,
+          0.03,
+          0.02
+        ],
+        [
+          0.03,
+          0.25,
+          0.55
+        ],
+        [
+          0.02,
+          0.3,
+          0.08
+        ],
+        [
+          0.85,
+          0.5,
+          0.01
+        ],
+        [
+          0.8,
+          0.16,
+          0.01
+        ],
+        [
+          0.2,
+          0.2,
+          0.2
+        ]
+      ],
+      "bin_roughness": [
+        0.3,
+        0.7
+      ],
+      "table_top_m": 0.745,
+      "table_width_m": [
+        1.2,
+        1.2
+      ],
+      "table_depth_m": [
+        1.2,
+        1.2
+      ],
+      "table_thickness_m": [
+        0.05,
+        0.05
+      ],
+      "table_styles": [
+        "four_legs"
+      ],
+      "table_surfaces": [
+        "laminate"
+      ],
+      "floor_colors": [
+        [
+          0.15,
+          0.16,
+          0.17
+        ],
+        [
+          0.35,
+          0.34,
+          0.32
+        ],
+        [
+          0.2,
+          0.23,
+          0.25
+        ]
+      ],
+      "wall_colors": [
+        [
+          0.6,
+          0.62,
+          0.65
+        ],
+        [
+          0.55,
+          0.5,
+          0.4
+        ],
+        [
+          0.3,
+          0.37,
+          0.43
+        ]
+      ]
+    },
+    "lighting": {
+      "asset_cache": "output/g2_synthetic_assets",
+      "download_assets": false,
+      "hdri_ids": [],
+      "texture_ids": {},
+      "dome_intensity": [
+        300,
+        800
+      ],
+      "area_intensity": [
+        800,
+        1800
+      ],
+      "temperature_k": [
+        4000,
+        6500
+      ],
+      "area_position_m": [
+        0,
+        0,
+        2.5
+      ],
+      "area_size_m": [
+        1.5,
+        1.5
+      ],
+      "rotation_x_deg": [
+        -55,
+        -20
+      ],
+      "rotation_y_deg": [
+        -35,
+        35
+      ],
+      "rotation_z_deg": [
+        -30,
+        30
+      ],
+      "dome_rotation_deg": [
+        0,
+        360
+      ]
+    },
+    "rendering": {
+      "fps": 30,
+      "samples_per_pixel": 16,
+      "subframes": 1,
+      "denoiser": true,
+      "jpeg_quality": 95,
+      "cameras": {
+        "head": [
+          "/G2/head_link3/head_front_Camera",
+          640,
+          400
+        ],
+        "wrist_left": [
+          "/G2/gripper_l_base_link/Left_Camera",
+          640,
+          528
+        ],
+        "wrist_right": [
+          "/G2/gripper_r_base_link/Right_Camera",
+          640,
+          528
+        ]
+      }
+    },
+    "validation": {
+      "part_containment_tolerance_m": 0.001,
+      "max_unintended_contact_force_n": 0.1,
+      "lift_height_m": [
+        0.19,
+        0.215
+      ],
+      "max_tilt_deg": 5.0,
+      "minimum_contact_fraction": 0.8,
+      "contact_force_threshold_n": 0.1,
+      "max_hold_drift_m": 0.005,
+      "max_tracking_error_rad": 0.15,
+      "max_start_velocity": 0.02,
+      "head_border_pixels": 8,
+      "replay_joint_error_rad": 1e-05,
+      "replay_object_error_m": 1e-05
+    },
+    "point_cloud": {
+      "num_points": 4096,
+      "frame": "camera_optical",
+      "depth_range_m": [
+        0.1,
+        1.0
+      ],
+      "voxel_size_m": 0.005,
+      "cameras": [
+        "head"
+      ]
+    },
+    "depth_noise": {
+      "std_m": [
+        0.0005,
+        0.002
+      ],
+      "quantization_m": 0.001,
+      "dropout_fraction": [
+        0.0,
+        0.02
+      ]
+    },
+    "clutter": {
+      "count": [
+        0,
+        3
+      ],
+      "size_m": [
+        0.05,
+        0.12
+      ],
+      "clearance_m": 0.1
+    },
+    "paths": {
+      "genie": "../genie_sim",
+      "nvidia": "../g2_act_training/assets/nvidia_klt/small_KLT.usd"
+    },
+    "scenario_groups": [
+      {
+        "id": "center",
+        "label": "Bin near center",
+        "episodes": 10,
+        "overrides": {
+          "bin": {
+            "position_m": [
+              0.06,
+              0.0,
+              0.746
+            ],
+            "xy_variation_m": [
+              0.005,
+              0.005
+            ]
+          }
+        }
+      },
+      {
+        "id": "left",
+        "label": "Bin to robot left",
+        "episodes": 10,
+        "overrides": {
+          "bin": {
+            "position_m": [
+              0.06,
+              0.04,
+              0.746
+            ],
+            "xy_variation_m": [
+              0.05,
+              0.005
+            ]
+          }
+        }
+      },
+      {
+        "id": "right",
+        "label": "Bin to robot right",
+        "episodes": 10,
+        "overrides": {
+          "bin": {
+            "position_m": [
+              0.06,
+              -0.04,
+              0.746
+            ],
+            "xy_variation_m": [
+              0.05,
+              0.005
+            ]
+          }
+        }
+      },
+      {
+        "id": "closer",
+        "label": "Bin closer to robot",
+        "episodes": 10,
+        "overrides": {
+          "bin": {
+            "position_m": [
+              0.02,
+              0.0,
+              0.746
+            ],
+            "xy_variation_m": [
+              0.005,
+              0.05
+            ]
+          }
+        }
+      },
+      {
+        "id": "farther",
+        "label": "Bin farther from robot",
+        "episodes": 10,
+        "overrides": {
+          "bin": {
+            "position_m": [
+              0.1,
+              0.0,
+              0.746
+            ],
+            "xy_variation_m": [
+              0.005,
+              0.05
+            ]
+          }
+        }
+      },
+      {
+        "id": "smaller_lower",
+        "label": "Smaller and lower bin",
+        "episodes": 10,
+        "overrides": {
+          "bin": {
+            "span_scale_range": [
+              0.85,
+              0.95
+            ],
+            "height_scale_range": [
+              0.85,
+              0.95
+            ]
+          }
+        }
+      },
+      {
+        "id": "wider_taller",
+        "label": "Wider and taller bin",
+        "episodes": 10,
+        "overrides": {
+          "bin": {
+            "span_scale_range": [
+              1.05,
+              1.15
+            ],
+            "height_scale_range": [
+              1.05,
+              1.15
+            ]
+          }
+        }
+      },
+      {
+        "id": "lighter",
+        "label": "Lighter empty bin",
+        "episodes": 10,
+        "overrides": {
+          "bin": {
+            "mass_range_kg": [
+              0.5,
+              0.9
+            ]
+          }
+        }
+      },
+      {
+        "id": "heavier",
+        "label": "Heavier empty bin",
+        "episodes": 10,
+        "overrides": {
+          "bin": {
+            "mass_range_kg": [
+              1.6,
+              2.0
+            ]
+          }
+        }
+      },
+      {
+        "id": "higher_approach",
+        "label": "Higher approach before grasping",
+        "episodes": 10,
+        "overrides": {
+          "task": {
+            "approach_clearance_m": 0.18
+          }
+        }
+      }
+    ]
+  },
+  "sample": {
+    "seed": 1000042,
+    "family": "original",
+    "baseline": false,
+    "scenario_id": "outer_size_00_original",
+    "approach_clearance_m": 0.1,
+    "initial_joints": {
+      "idx01_body_joint1": -0.83423,
+      "idx02_body_joint2": 1.2172,
+      "idx03_body_joint3": 0.10025,
+      "idx04_body_joint4": 0.0,
+      "idx05_body_joint5": 0.0,
+      "idx11_head_joint1": 0.0,
+      "idx12_head_joint2": 0.0,
+      "idx13_head_joint3": 0.11464,
+      "idx21_arm_l_joint1": 0.739033,
+      "idx22_arm_l_joint2": -0.717023,
+      "idx23_arm_l_joint3": -1.524419,
+      "idx24_arm_l_joint4": -1.537612,
+      "idx25_arm_l_joint5": 0.27811,
+      "idx26_arm_l_joint6": -0.925845,
+      "idx27_arm_l_joint7": -0.839257,
+      "idx41_gripper_l_outer_joint1": 0.85,
+      "idx61_arm_r_joint1": -0.739033,
+      "idx62_arm_r_joint2": -0.717023,
+      "idx63_arm_r_joint3": 1.524419,
+      "idx64_arm_r_joint4": -1.537612,
+      "idx65_arm_r_joint5": -0.27811,
+      "idx66_arm_r_joint6": -0.925845,
+      "idx67_arm_r_joint7": 0.839257,
+      "idx81_gripper_r_outer_joint1": 0.85
+    },
+    "geometry": {
+      "asset": "/home/administrator/Maneet/physical_ai/genie_sim/output/g2_loaded_bin_lift_20261107/runtime/assets/bin.usdc",
+      "family": "original",
+      "low": [
+        -0.24502500733612123,
+        -0.19800000090524558,
+        3.196299087789706e-10
+      ],
+      "high": [
+        0.24502500733612123,
+        0.19800000090524558,
+        0.18150000388473275
+      ],
+      "visual_dimensions_m": [
+        0.593999981880188,
+        0.3959999978542328,
+        0.2199999988079071
+      ],
+      "cavity_low": [
+        -0.23265000723522794,
+        -0.18300000115924264,
+        0.014849999760836362
+      ],
+      "cavity_high": [
+        0.23265000723522794,
+        0.18300000115924264,
+        0.18150000388473275
+      ],
+      "long_axis": 0,
+      "wall_centers": [
+        0.2388375072856746,
+        -0.2388375072856746
+      ],
+      "scale": [
+        0.8250000251664062,
+        1.0000000054186042,
+        0.8250000044703484
+      ],
+      "dimensions": [
+        0.49005001467224246,
+        0.39600000181049116,
+        0.18150000356510285
+      ],
+      "native_from_logical": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          3.196299087789706e-10
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "logical_height": 0.18150000356510285
+    },
+    "bin_position_m": [
+      0.11,
+      -0.04,
+      0.7449999996803701
+    ],
+    "bin_yaw_deg": 80.0,
+    "span_scale": 0.825,
+    "height_scale": 0.825,
+    "bin_mass_kg": 1.0,
+    "parts": [
+      {
+        "xy_m": [
+          0.16933363515473582,
+          -0.07756172173085103
+        ],
+        "z_m": 0.01784999976083636,
+        "yaw_deg": 316.65976587467674
+      },
+      {
+        "xy_m": [
+          -0.07852985962287558,
+          -0.1343507690801683
+        ],
+        "z_m": 0.01784999976083636,
+        "yaw_deg": 347.8168614173918
+      },
+      {
+        "xy_m": [
+          -0.1573282314476449,
+          0.07845168831772725
+        ],
+        "z_m": 0.01784999976083636,
+        "yaw_deg": 234.18651145607447
+      },
+      {
+        "xy_m": [
+          0.1381495024058023,
+          0.04558108547539047
+        ],
+        "z_m": 0.01784999976083636,
+        "yaw_deg": 100.16566970252332
+      }
+    ],
+    "bin_color": [
+      0.05,
+      0.35,
+      0.5
+    ],
+    "bin_roughness": 0.5,
+    "table_size_m": [
+      1.2,
+      1.2,
+      0.05
+    ],
+    "table_style": "four_legs",
+    "table_surface": "laminate",
+    "floor_color": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "wall_color": [
+      0.6,
+      0.6,
+      0.6
+    ],
+    "hdri_id": null,
+    "dome_rotation_deg": 0.0,
+    "dome_intensity": 500.0,
+    "area_intensity": 1200.0,
+    "temperature_k": 5000.0,
+    "light_rotation_deg": [
+      -35,
+      0,
+      0
+    ],
+    "depth_noise": {
+      "std_m": 0.001356205441982115,
+      "dropout_fraction": 0.002192496365265033,
+      "quantization_m": 0.001
+    },
+    "clutter": [
+      {
+        "position": [
+          0.548893375658882,
+          -0.4675457495858798,
+          0.7888288087505761
+        ],
+        "dims": [
+          0.11122768090412521,
+          0.08003635784882139,
+          0.08765761750115242
+        ]
+      },
+      {
+        "position": [
+          0.48079793581662217,
+          0.2858222825830493,
+          0.787059052303904
+        ],
+        "dims": [
+          0.09911593039963115,
+          0.11416551358220177,
+          0.08411810460780815
+        ]
+      },
+      {
+        "position": [
+          0.2847790421682081,
+          0.3941450371718106,
+          0.7956951627008115
+        ],
+        "dims": [
+          0.06338827075433498,
+          0.052068922415385785,
+          0.10139032540162315
+        ]
+      }
+    ]
+  },
+  "reference_episode": "/home/administrator/Maneet/physical_ai/g2_idp3_data_generation/datasets/grouped_100/episodes/episode_000000",
+  "out_of_distribution": [
+    "span_scale",
+    "height_scale"
+  ],
+  "controlled_parameters": {
+    "empty_bin_mass_kg": 1.0,
+    "part_count": 4,
+    "arm_head_start": "nominal",
+    "depth_noise": "seeded training range",
+    "clutter": "seeded training range"
+  },
+  "dimensions_logical_m": [
+    0.49004999999999993,
+    0.396,
+    0.1815
+  ]
+}

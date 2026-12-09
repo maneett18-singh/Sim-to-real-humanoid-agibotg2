@@ -1,0 +1,270 @@
+# Normal adjustments live here; metres, kilograms, degrees, seconds.
+task:
+  name: g2_idp3_loaded_bin_lift
+  runtime: output/g2_loaded_bin_lift_20261107/runtime
+  image: geniesim-autocollect-isaac6:accessible
+  assets_root: ../GenieSimAssets
+  lift_height_m: 0.2
+  approach_clearance_m: 0.1
+  descend_duration_s: 2.5
+  lift_duration_s: 4.0
+  hold_duration_s: 1.0
+  settle_duration_s: 2.0
+  grasp_x_offset_m: -0.06
+  grasp_pitch_deg: -5.0
+  grasp_wall_y_m: 0.2895
+  grasp_below_rim_m: 0.03
+  joint_velocity_limit_rad_s: 1.0
+  joint_acceleration_limit_rad_s2: 2.0
+  joint_jerk_limit_rad_s3: 15.0
+  maximum_segment_duration_s: 30.0
+  worker_timeout_s: 7200
+  minimum_free_disk_gb: 5
+bin:
+  position_m:
+  - 0.06
+  - 0.0
+  - 0.746
+  xy_variation_m:
+  - 0.05
+  - 0.05
+  yaw_deg: 90.0
+  yaw_variation_deg: 10.0
+  mass_kg: 1.0
+  families:
+  - original
+  - nvidia
+  span_scale_range:
+  - 0.85
+  - 1.15
+  height_scale_range:
+  - 0.85
+  - 1.15
+  mass_range_kg:
+  - 0.5
+  - 2.0
+parts:
+  count:
+  - 1
+  - 8
+  mass_kg: 0.04
+  placement_jitter_m: 0.005
+  yaw_deg:
+  - 0
+  - 360
+robot_start:
+  arm_variation_deg: 5.0
+  head_variation_deg: 3.0
+  max_start_trials: 32
+appearance:
+  bin_colors:
+  - - 0.6
+    - 0.03
+    - 0.02
+  - - 0.03
+    - 0.25
+    - 0.55
+  - - 0.02
+    - 0.3
+    - 0.08
+  - - 0.85
+    - 0.5
+    - 0.01
+  - - 0.8
+    - 0.16
+    - 0.01
+  - - 0.2
+    - 0.2
+    - 0.2
+  bin_roughness:
+  - 0.3
+  - 0.7
+  table_top_m: 0.745
+  table_width_m:
+  - 1.2
+  - 1.2
+  table_depth_m:
+  - 1.2
+  - 1.2
+  table_thickness_m:
+  - 0.05
+  - 0.05
+  table_styles:
+  - four_legs
+  table_surfaces:
+  - laminate
+  floor_colors:
+  - - 0.15
+    - 0.16
+    - 0.17
+  - - 0.35
+    - 0.34
+    - 0.32
+  - - 0.2
+    - 0.23
+    - 0.25
+  wall_colors:
+  - - 0.6
+    - 0.62
+    - 0.65
+  - - 0.55
+    - 0.5
+    - 0.4
+  - - 0.3
+    - 0.37
+    - 0.43
+lighting:
+  asset_cache: output/g2_synthetic_assets
+  download_assets: false
+  hdri_ids: []
+  texture_ids: {}
+  dome_intensity:
+  - 300
+  - 800
+  area_intensity:
+  - 800
+  - 1800
+  temperature_k:
+  - 4000
+  - 6500
+  area_position_m:
+  - 0
+  - 0
+  - 2.5
+  area_size_m:
+  - 1.5
+  - 1.5
+  rotation_x_deg:
+  - -55
+  - -20
+  rotation_y_deg:
+  - -35
+  - 35
+  rotation_z_deg:
+  - -30
+  - 30
+  dome_rotation_deg:
+  - 0
+  - 360
+rendering:
+  fps: 30
+  samples_per_pixel: 16
+  subframes: 1
+  denoiser: true
+  jpeg_quality: 95
+  cameras:
+    head:
+    - /G2/head_link3/head_front_Camera
+    - 640
+    - 400
+validation:
+  part_containment_tolerance_m: 0.001
+  max_unintended_contact_force_n: 0.1
+  lift_height_m:
+  - 0.19
+  - 0.215
+  max_tilt_deg: 5.0
+  minimum_contact_fraction: 0.8
+  contact_force_threshold_n: 0.1
+  max_hold_drift_m: 0.005
+  max_tracking_error_rad: 0.15
+  max_start_velocity: 0.02
+  head_border_pixels: 8
+  replay_joint_error_rad: 1.0e-05
+  replay_object_error_m: 1.0e-05
+point_cloud:
+  num_points: 4096
+  frame: camera_optical
+  depth_range_m:
+  - 0.1
+  - 1.0
+  voxel_size_m: 0.005
+  cameras:
+  - head
+depth_noise:
+  std_m:
+  - 0.0005
+  - 0.002
+  quantization_m: 0.001
+  dropout_fraction:
+  - 0.0
+  - 0.02
+clutter:
+  count:
+  - 0
+  - 3
+  size_m:
+  - 0.05
+  - 0.12
+  clearance_m: 0.1
+paths:
+  genie: ../genie_sim
+  nvidia: ../g2_act_training/assets/nvidia_klt/small_KLT.usd
+scenario_groups:
+  - id: center
+    label: Bin near center
+    episodes: 10
+    overrides:
+      bin:
+        position_m: [0.06, 0.0, 0.746]
+        xy_variation_m: [0.005, 0.005]
+  - id: left
+    label: Bin to robot left
+    episodes: 10
+    overrides:
+      bin:
+        position_m: [0.06, 0.04, 0.746]
+        xy_variation_m: [0.05, 0.005]
+  - id: right
+    label: Bin to robot right
+    episodes: 10
+    overrides:
+      bin:
+        position_m: [0.06, -0.04, 0.746]
+        xy_variation_m: [0.05, 0.005]
+  - id: closer
+    label: Bin closer to robot
+    episodes: 10
+    overrides:
+      bin:
+        position_m: [0.02, 0.0, 0.746]
+        xy_variation_m: [0.005, 0.05]
+  - id: farther
+    label: Bin farther from robot
+    episodes: 10
+    overrides:
+      bin:
+        position_m: [0.10, 0.0, 0.746]
+        xy_variation_m: [0.005, 0.05]
+  - id: smaller_lower
+    label: Smaller and lower bin
+    episodes: 10
+    overrides:
+      bin:
+        span_scale_range: [0.85, 0.95]
+        height_scale_range: [0.85, 0.95]
+  - id: wider_taller
+    label: Wider and taller bin
+    episodes: 10
+    overrides:
+      bin:
+        span_scale_range: [1.05, 1.15]
+        height_scale_range: [1.05, 1.15]
+  - id: lighter
+    label: Lighter empty bin
+    episodes: 10
+    overrides:
+      bin:
+        mass_range_kg: [0.5, 0.9]
+  - id: heavier
+    label: Heavier empty bin
+    episodes: 10
+    overrides:
+      bin:
+        mass_range_kg: [1.6, 2.0]
+  - id: higher_approach
+    label: Higher approach before grasping
+    episodes: 10
+    overrides:
+      task:
+        approach_clearance_m: 0.18

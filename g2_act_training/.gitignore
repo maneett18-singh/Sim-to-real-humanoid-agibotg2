@@ -1,0 +1,7 @@
+.venv/
+.cache/
+datasets/
+outputs/
+logs/
+__pycache__/
+*.pid

@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "checks": [
+    "seeded sampling",
+    "plain-float legacy YAML",
+    "range separation",
+    "original baseline grasp recovery",
+    "depth ray preservation",
+    "clean points unchanged"
+  ]
+}

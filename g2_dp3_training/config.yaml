@@ -1,0 +1,59 @@
+# Head + both wrists; unchanged DP3 and unsmoothed 8-action controller.
+seed: 42
+data:
+  act_manifest: ../g2_act_training/datasets/g2_lift_54/preparation.json
+  lerobot_source: ../genie_sim/datasets/g2_lerobot_v1
+  output: datasets/g2_lift_54_multiview.zarr
+  capture: datasets/capture_multiview
+  num_episodes: 54
+  validation_episodes:
+  - 4
+  - 23
+  - 34
+  - 40
+  fps: 30
+point_cloud:
+  num_points: 1024
+  crop_min:
+  - 0.25
+  - -0.6
+  - 0.7
+  crop_max:
+  - 1.35
+  - 0.6
+  - 1.5
+  depth_range_m:
+  - 0.05
+  - 3.0
+  candidate_limit: 8192
+  frame: robot_base
+  cameras:
+  - head
+  - wrist_left
+  - wrist_right
+  points_per_camera:
+    head: 512
+    wrist_left: 256
+    wrist_right: 256
+policy:
+  horizon: 16
+  observation_steps: 2
+  action_steps: 8
+  inference_steps: 10
+training:
+  device: cuda:0
+  steps: 10000
+  batch_size: 16
+  learning_rate: 0.0001
+  weight_decay: 1.0e-06
+  ema_decay: 0.999
+  num_workers: 2
+  cpu_threads: 8
+  save_every: 1000
+  validate_every: 500
+  validation_batches: 20
+  log_every: 10
+  reserve_disk_gb: 10
+tensorboard:
+  host: 127.0.0.1
+  port: 6007

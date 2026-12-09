@@ -1,0 +1,9 @@
+# CUDA 12.8 PyTorch supports the RTX 5090 (Blackwell / sm_120).
+torch==2.9.0+cu128
+torchvision==0.24.0+cu128
+torchcodec==0.8.0
+lerobot[dataset]==0.7.0
+tensorboard>=2.20,<3
+h5py>=3.14,<4
+PyYAML>=6,<7
+usd-core==25.11

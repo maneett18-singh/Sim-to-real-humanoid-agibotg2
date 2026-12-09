@@ -1,0 +1,38 @@
+{
+  "dataset": {
+    "repo_id": "local/g2_pi05_warehouse",
+    "root": "datasets/g2_pi05_200/lerobot",
+    "video_backend": "pyav"
+  },
+  "policy": {
+    "type": "pi05",
+    "pretrained_path": "lerobot/pi05_base",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "push_to_hub": false,
+    "train_expert_only": true,
+    "freeze_vision_encoder": true,
+    "gradient_checkpointing": true,
+    "compile_model": false,
+    "chunk_size": 50,
+    "n_action_steps": 10,
+    "use_relative_actions": false,
+    "optimizer_lr": 0.0001,
+    "scheduler_warmup_steps": 200,
+    "scheduler_decay_steps": 10000,
+    "scheduler_decay_lr": 0.00001
+  },
+  "peft": {
+    "method_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32
+  },
+  "seed": 42,
+  "batch_size": 16,
+  "num_workers": 4,
+  "steps": 30000,
+  "env_eval_freq": 0,
+  "log_freq": 10,
+  "save_checkpoint": true,
+  "save_freq": 1000
+}

@@ -1,0 +1,14 @@
+idx21_arm_l_joint1: 0.2197 rad
+idx22_arm_l_joint2: -1.0335 rad
+idx23_arm_l_joint3: 0.5829 rad
+idx24_arm_l_joint4: -1.0564 rad
+idx25_arm_l_joint5: -0.4204 rad
+idx26_arm_l_joint6: 0.4503 rad
+idx27_arm_l_joint7: -0.1655 rad
+idx61_arm_r_joint1: -0.5156 rad
+idx62_arm_r_joint2: -1.1911 rad
+idx63_arm_r_joint3: 0.2194 rad
+idx64_arm_r_joint4: -0.8259 rad
+idx65_arm_r_joint5: -0.3137 rad
+idx66_arm_r_joint6: 0.3793 rad
+idx67_arm_r_joint7: 0.5909 rad

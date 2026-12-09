@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "revision": "f5b27faabbb8952672dd3d6a21d0ba762d5dfabb",
+  "intentional_duration_override": {
+    "max_steps": null,
+    "requested_epochs": 300,
+    "github_epochs": 301
+  },
+  "matched_settings": {
+    "points": 4096,
+    "observation_steps": 2,
+    "horizon": 16,
+    "execute_steps": 15,
+    "inference_steps": 10,
+    "down_dims": [
+      256,
+      512,
+      1024
+    ],
+    "encoder_output": 128,
+    "diffusion_train_steps": 50,
+    "prediction_type": "sample",
+    "batch_size": 64,
+    "workers": 8,
+    "epochs": 300,
+    "learning_rate": 0.0001,
+    "betas": [
+      0.95,
+      0.999
+    ],
+    "weight_decay": 1e-06,
+    "warmup_steps": 500,
+    "ema_power": 0.75,
+    "ema_max_decay": 0.9999,
+    "checkpoint_epochs": 100,
+    "validation_epochs": 100
+  },
+  "seed": "0 from official launch script; YAML alone defaults to 42",
+  "adaptations": [
+    "16-D G2 state/actions",
+    "configured split, train-only action stats",
+    "native Isaac camera instead of RealSense",
+    "TensorBoard/local checkpoints",
+    "CUDA 12.8 dependencies for RTX 5090"
+  ]
+}

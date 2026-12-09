@@ -1,0 +1,6 @@
+{
+  "url": "https://github.com/YanjieZe/3D-Diffusion-Policy",
+  "revision": "47385d9d6f5bde3f2ebdf2400ecb8261cc9e6b97",
+  "compatibility_patch": "upstream_compatibility.patch",
+  "changes": "Remove unused PyTorch3D import only; model architecture and loss unchanged"
+}

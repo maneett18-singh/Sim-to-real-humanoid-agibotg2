@@ -1,0 +1,38 @@
+{
+  "dataset": {
+    "repo_id": "local/g2_pi05_warehouse",
+    "root": "datasets/g2_pi05_real_matched_100/lerobot",
+    "video_backend": "pyav"
+  },
+  "policy": {
+    "type": "pi05",
+    "pretrained_path": "outputs/train/g2_pi05_lora_v1/checkpoints/029000/pretrained_model",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "push_to_hub": false,
+    "train_expert_only": true,
+    "freeze_vision_encoder": true,
+    "gradient_checkpointing": true,
+    "compile_model": false,
+    "chunk_size": 50,
+    "n_action_steps": 10,
+    "use_relative_actions": false,
+    "optimizer_lr": 3e-05,
+    "scheduler_warmup_steps": 200,
+    "scheduler_decay_steps": 10000,
+    "scheduler_decay_lr": 1e-05
+  },
+  "peft": {
+    "method_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32
+  },
+  "seed": 42,
+  "batch_size": 16,
+  "num_workers": 4,
+  "steps": 10000,
+  "env_eval_freq": 0,
+  "log_freq": 10,
+  "save_checkpoint": true,
+  "save_freq": 1000
+}

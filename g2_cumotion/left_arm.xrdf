@@ -1,0 +1,443 @@
+format: "xrdf"
+
+format_version: 2.0
+
+tool_frames: ["gripper_l_center_link"]
+
+default_joint_positions: 
+  idx01_body_joint1: -0.0
+  idx02_body_joint2: 0.0
+  idx111_chassis_lwheel_front_joint1: 0.0
+  idx121_chassis_lwheel_rear_joint1: 0.0
+  idx131_chassis_rwheel_front_joint1: 0.0
+  idx141_chassis_rwheel_rear_joint1: 0.0
+  idx03_body_joint3: -0.0
+  idx04_body_joint4: 0.0
+  idx05_body_joint5: -0.0
+  idx11_head_joint1: -0.0
+  idx12_head_joint2: -0.0
+  idx21_arm_l_joint1: 0.0
+  idx61_arm_r_joint1: 0.0
+  idx13_head_joint3: -0.0
+  idx22_arm_l_joint2: -0.0
+  idx62_arm_r_joint2: -0.0
+  idx23_arm_l_joint3: 0.0
+  idx63_arm_r_joint3: 0.0
+  idx24_arm_l_joint4: -0.0
+  idx64_arm_r_joint4: -0.0
+  idx25_arm_l_joint5: 0.0
+  idx65_arm_r_joint5: 0.0
+  idx26_arm_l_joint6: 0.0
+  idx66_arm_r_joint6: 0.0
+  idx27_arm_l_joint7: -0.0
+  idx67_arm_r_joint7: -0.0
+  idx41_gripper_l_outer_joint1: 0.0
+  idx81_gripper_r_outer_joint1: 0.0
+  idx32_gripper_l_inner_joint3: -0.0196
+  idx42_gripper_l_outer_joint3: 0.0195
+  idx72_gripper_r_inner_joint3: -0.0196
+  idx82_gripper_r_outer_joint3: 0.0196
+  idx33_gripper_l_inner_joint4: 0.0025
+  idx43_gripper_l_outer_joint4: -0.0025
+  idx73_gripper_r_inner_joint4: 0.0025
+  idx83_gripper_r_outer_joint4: -0.0025
+  idx39_gripper_l_inner_joint0: 0.0159
+  idx49_gripper_l_outer_joint0: -0.0159
+  idx79_gripper_r_inner_joint0: 0.0159
+  idx89_gripper_r_outer_joint0: -0.0159
+
+cspace: 
+  joint_names: 
+    - "idx21_arm_l_joint1"
+    - "idx22_arm_l_joint2"
+    - "idx23_arm_l_joint3"
+    - "idx24_arm_l_joint4"
+    - "idx25_arm_l_joint5"
+    - "idx26_arm_l_joint6"
+    - "idx27_arm_l_joint7"
+  acceleration_limits: [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+  jerk_limits: [10000.0, 10000.0, 10000.0, 10000.0, 10000.0, 10000.0, 10000.0]
+
+world_collision: 
+  geometry: "auto_generated_collision_sphere_group"
+
+self_collision: 
+  geometry: "auto_generated_collision_sphere_group"
+  ignore: 
+    base_link: 
+      - "body_link1"
+      - "chassis_link"
+    body_link1: 
+      - "body_link2"
+      - "chassis_link"
+    body_link2: 
+      - "body_link3"
+    body_link3: 
+      - "body_link4"
+    body_link4: 
+      - "body_link5"
+    body_link5: 
+      - "head_base_link"
+      - "head_link1"
+      - "arm_base_link"
+    head_link1: 
+      - "head_link2"
+      - "arm_base_link"
+    head_link2: 
+      - "head_link3"
+    arm_base_link: 
+      - "arm_l_link1"
+      - "arm_r_link1"
+    arm_l_link1: 
+      - "arm_l_link2"
+      - "arm_r_link1"
+    arm_l_link2: 
+      - "arm_l_link3"
+    arm_l_link3: 
+      - "arm_l_link4"
+    arm_l_link4: 
+      - "arm_l_link5"
+    arm_l_link5: 
+      - "arm_l_link6"
+    arm_l_link6: 
+      - "arm_l_link7"
+    arm_l_link7: 
+      - "arm_l_end_link"
+    arm_l_end_link: 
+      - "gripper_l_base_link"
+    gripper_l_base_link: 
+      - "gripper_l_inner_link1"
+      - "gripper_l_outer_link1"
+      - "gripper_l_center_link"
+      - "gripper_l_outer_link2"
+      - "gripper_l_inner_link2"
+    gripper_l_inner_link1: 
+      - "gripper_l_inner_link3"
+      - "gripper_l_outer_link1"
+      - "gripper_l_center_link"
+      - "gripper_l_outer_link2"
+      - "gripper_l_inner_link2"
+    gripper_l_inner_link3: 
+      - "gripper_l_inner_link4"
+    gripper_l_inner_link4: 
+      - "gripper_l_inner_link2"
+    gripper_l_outer_link1: 
+      - "gripper_l_outer_link3"
+      - "gripper_l_center_link"
+      - "gripper_l_outer_link2"
+      - "gripper_l_inner_link2"
+    gripper_l_outer_link3: 
+      - "gripper_l_outer_link4"
+    gripper_l_outer_link4: 
+      - "gripper_l_outer_link2"
+    arm_r_link1: 
+      - "arm_r_link2"
+    arm_r_link2: 
+      - "arm_r_link3"
+    arm_r_link3: 
+      - "arm_r_link4"
+    arm_r_link4: 
+      - "arm_r_link5"
+    arm_r_link5: 
+      - "arm_r_link6"
+    arm_r_link6: 
+      - "arm_r_link7"
+    arm_r_link7: 
+      - "arm_r_end_link"
+    arm_r_end_link: 
+      - "gripper_r_base_link"
+    gripper_r_base_link: 
+      - "gripper_r_inner_link1"
+      - "gripper_r_outer_link1"
+      - "gripper_r_center_link"
+      - "gripper_r_outer_link2"
+      - "gripper_r_inner_link2"
+    gripper_r_inner_link1: 
+      - "gripper_r_inner_link3"
+      - "gripper_r_outer_link1"
+      - "gripper_r_center_link"
+      - "gripper_r_outer_link2"
+      - "gripper_r_inner_link2"
+    gripper_r_inner_link3: 
+      - "gripper_r_inner_link4"
+    gripper_r_inner_link4: 
+      - "gripper_r_inner_link2"
+    gripper_r_outer_link1: 
+      - "gripper_r_outer_link3"
+      - "gripper_r_center_link"
+      - "gripper_r_outer_link2"
+      - "gripper_r_inner_link2"
+    gripper_r_outer_link3: 
+      - "gripper_r_outer_link4"
+    gripper_r_outer_link4: 
+      - "gripper_r_outer_link2"
+    chassis_link: 
+      - "chassis_lwheel_front_link1"
+      - "chassis_lwheel_rear_link1"
+      - "chassis_rwheel_front_link1"
+      - "chassis_rwheel_rear_link1"
+    chassis_lwheel_front_link1: 
+      - "chassis_lwheel_front_link2"
+      - "chassis_lwheel_rear_link1"
+      - "chassis_rwheel_front_link1"
+      - "chassis_rwheel_rear_link1"
+    chassis_lwheel_rear_link1: 
+      - "chassis_lwheel_rear_link2"
+      - "chassis_rwheel_front_link1"
+      - "chassis_rwheel_rear_link1"
+    chassis_rwheel_front_link1: 
+      - "chassis_rwheel_front_link2"
+      - "chassis_rwheel_rear_link1"
+    chassis_rwheel_rear_link1: 
+      - "chassis_rwheel_rear_link2"
+    head_base_link: 
+      - "head_link1"
+      - "arm_base_link"
+    gripper_l_center_link: 
+      - "gripper_l_outer_link2"
+      - "gripper_l_inner_link2"
+    gripper_l_outer_link2: 
+      - "gripper_l_inner_link2"
+    gripper_r_center_link: 
+      - "gripper_r_outer_link2"
+      - "gripper_r_inner_link2"
+    gripper_r_outer_link2: 
+      - "gripper_r_inner_link2"
+
+geometry: 
+  auto_generated_collision_sphere_group: 
+    spheres: 
+      arm_l_link1: 
+        - center: [0.002, -0.0, 0.124]
+          radius: 0.044
+        - center: [0.005, 0.0, 0.191]
+          radius: 0.0349
+        - center: [-0.015, -0.0, 0.167]
+          radius: 0.0382
+        - center: [0.019, 0.0, 0.175]
+          radius: 0.0366
+      arm_l_link2: 
+        - center: [-0.001, 0.005, 0.001]
+          radius: 0.0564
+        - center: [0.0, 0.085, -0.0]
+          radius: 0.0511
+        - center: [-0.001, 0.046, -0.003]
+          radius: 0.0537
+        - center: [-0.002, 0.099, 0.001]
+          radius: 0.0485
+      arm_l_link3: 
+        - center: [0.005, 0.001, 0.202]
+          radius: 0.0431
+        - center: [0.014, 0.0, 0.265]
+          radius: 0.0373
+        - center: [0.015, 0.001, 0.302]
+          radius: 0.0316
+        - center: [0.001, -0.008, 0.181]
+          radius: 0.0373
+      arm_l_link4: 
+        - center: [-0.001, 0.007, 0.003]
+          radius: 0.0499
+        - center: [-0.012, 0.062, -0.0]
+          radius: 0.0462
+        - center: [-0.001, -0.003, -0.01]
+          radius: 0.0444
+        - center: [-0.011, 0.073, 0.0]
+          radius: 0.0435
+      arm_l_link5: 
+        - center: [0.0, -0.002, 0.234]
+          radius: 0.0419
+        - center: [-0.001, 0.003, 0.154]
+          radius: 0.0409
+        - center: [0.0, -0.019, 0.281]
+          radius: 0.0317
+        - center: [0.0, -0.008, 0.187]
+          radius: 0.0414
+        - center: [0.0, -0.002, 0.234]
+          radius: 0.0419
+        - center: [-0.001, 0.003, 0.154]
+          radius: 0.0409
+        - center: [0.0, -0.019, 0.281]
+          radius: 0.0317
+        - center: [0.0, -0.008, 0.187]
+          radius: 0.0414
+      arm_l_link6: 
+        - center: [-0.001, -0.003, -0.006]
+          radius: 0.0312
+        - center: [-0.003, 0.0, 0.014]
+          radius: 0.029
+        - center: [0.0, 0.008, -0.001]
+          radius: 0.0296
+        - center: [-0.007, -0.0, -0.019]
+          radius: 0.0241
+      arm_l_link7: 
+        - center: [0.045, -0.0, -0.003]
+          radius: 0.0383
+        - center: [0.004, -0.002, 0.012]
+          radius: 0.0362
+        - center: [0.0, -0.001, -0.012]
+          radius: 0.0348
+        - center: [0.05, -0.003, 0.007]
+          radius: 0.0355
+      gripper_l_base_link: 
+        - center: [0.0, -0.0, 0.033]
+          radius: 0.0277
+        - center: [0.0, 0.008, 0.058]
+          radius: 0.0227
+        - center: [-0.001, -0.013, 0.062]
+          radius: 0.0208
+        - center: [0.0, 0.009, 0.027]
+          radius: 0.0257
+        - center: [0.0, -0.017, 0.043]
+          radius: 0.0227
+        - center: [-0.002, -0.007, 0.026]
+          radius: 0.0247
+      gripper_l_inner_link3: 
+        - center: [0.012, -0.011, 0.004]
+          radius: 0.0017
+        - center: [0.017, -0.011, -0.001]
+          radius: 0.0017
+        - center: [0.016, -0.01, 0.004]
+          radius: 0.0017
+        - center: [0.013, -0.006, -0.004]
+          radius: 0.0017
+        - center: [0.012, -0.011, 0.004]
+          radius: 0.0017
+        - center: [0.017, -0.011, -0.001]
+          radius: 0.0017
+        - center: [0.012, -0.011, 0.004]
+          radius: 0.0057
+        - center: [0.017, -0.011, -0.001]
+          radius: 0.0057
+        - center: [0.016, -0.01, 0.004]
+          radius: 0.0057
+        - center: [0.013, -0.006, -0.004]
+          radius: 0.0057
+      gripper_l_inner_link1: 
+        - center: [0.0, -0.006, 0.007]
+          radius: 0.0026
+        - center: [0.0, -0.0, -0.002]
+          radius: 0.0026
+        - center: [-0.0, -0.0, 0.003]
+          radius: 0.0026
+        - center: [0.031, -0.018, -0.009]
+          radius: 0.0021
+        - center: [0.0, -0.006, 0.007]
+          radius: 0.0026
+        - center: [0.0, -0.0, -0.002]
+          radius: 0.0026
+        - center: [0.0, -0.006, 0.007]
+          radius: 0.0126
+        - center: [0.0, -0.0, -0.002]
+          radius: 0.0126
+        - center: [-0.0, -0.0, 0.003]
+          radius: 0.0126
+        - center: [0.031, -0.018, -0.009]
+          radius: 0.0121
+        - center: [0.0, -0.005, -0.01]
+          radius: 0.0121
+        - center: [0.006, -0.001, -0.007]
+          radius: 0.0121
+      gripper_l_inner_link4: 
+        - center: [0.005, -0.007, 0.0]
+          radius: 0.003
+        - center: [0.007, -0.008, -0.007]
+          radius: 0.002
+        - center: [0.005, -0.007, 0.0]
+          radius: 0.013
+        - center: [0.007, -0.008, -0.007]
+          radius: 0.012
+        - center: [0.021, -0.013, -0.004]
+          radius: 0.012
+        - center: [0.006, -0.008, 0.008]
+          radius: 0.012
+        - center: [-0.0, -0.0, -0.004]
+          radius: 0.012
+        - center: [-0.0, 0.0, 0.007]
+          radius: 0.012
+      gripper_l_inner_link2: 
+        - center: [-0.015, 0.006, -0.005]
+          radius: 0.0031
+        - center: [-0.013, 0.005, 0.004]
+          radius: 0.0031
+        - center: [-0.015, 0.006, -0.005]
+          radius: 0.0131
+        - center: [-0.013, 0.005, 0.004]
+          radius: 0.0131
+        - center: [-0.016, 0.005, -0.014]
+          radius: 0.0126
+        - center: [-0.032, 0.01, 0.008]
+          radius: 0.012
+        - center: [-0.0, -0.0, 0.004]
+          radius: 0.012
+        - center: [-0.0, -0.0, -0.012]
+          radius: 0.012
+      gripper_l_outer_link1: 
+        - center: [-0.0, 0.0, -0.001]
+          radius: 0.0026
+        - center: [-0.0, 0.0, 0.002]
+          radius: 0.0026
+        - center: [-0.0, 0.0, -0.001]
+          radius: 0.0126
+        - center: [-0.0, 0.0, 0.002]
+          radius: 0.0126
+        - center: [0.031, 0.018, 0.007]
+          radius: 0.0121
+        - center: [0.031, 0.018, -0.0]
+          radius: 0.0121
+        - center: [0.002, 0.008, -0.007]
+          radius: 0.0121
+        - center: [0.005, 0.011, 0.007]
+          radius: 0.0121
+      gripper_l_outer_link3: 
+        - center: [0.012, 0.011, 0.004]
+          radius: 0.0017
+        - center: [0.014, 0.014, -0.0]
+          radius: 0.0017
+        - center: [0.012, 0.011, 0.004]
+          radius: 0.0117
+        - center: [0.014, 0.014, -0.0]
+          radius: 0.0117
+        - center: [0.012, 0.011, -0.004]
+          radius: 0.0117
+        - center: [0.016, 0.01, -0.004]
+          radius: 0.0117
+        - center: [0.017, 0.011, 0.001]
+          radius: 0.0117
+        - center: [0.013, 0.006, 0.004]
+          radius: 0.0117
+      gripper_l_outer_link4: 
+        - center: [0.006, 0.008, -0.004]
+          radius: 0.0029
+        - center: [0.017, 0.013, 0.024]
+          radius: 0.0029
+        - center: [0.006, 0.008, -0.004]
+          radius: 0.0129
+        - center: [0.017, 0.013, 0.024]
+          radius: 0.0129
+        - center: [0.016, 0.01, -0.023]
+          radius: 0.0129
+        - center: [0.031, 0.019, -0.015]
+          radius: 0.0129
+        - center: [0.013, 0.008, -0.015]
+          radius: 0.0129
+        - center: [0.015, 0.012, -0.005]
+          radius: 0.0129
+      gripper_l_outer_link2: 
+        - center: [-0.015, -0.006, 0.016]
+          radius: 0.0036
+        - center: [-0.015, -0.006, -0.016]
+          radius: 0.0036
+        - center: [0.0, 0.0, 0.0]
+          radius: 0.008
+        - center: [-0.015, -0.006, 0.016]
+          radius: 0.0136
+        - center: [-0.015, -0.006, -0.016]
+          radius: 0.0136
+        - center: [-0.013, -0.006, 0.005]
+          radius: 0.0131
+        - center: [-0.015, -0.007, -0.004]
+          radius: 0.0126
+        - center: [-0.031, -0.01, -0.014]
+          radius: 0.012
+        - center: [0.0, -0.0, 0.008]
+          radius: 0.012

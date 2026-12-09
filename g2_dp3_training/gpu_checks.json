@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "synthetic_test_only": true,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "losses": [
+    1.2232331037521362,
+    1.4884554147720337
+  ],
+  "action_shape": [
+    1,
+    8,
+    16
+  ],
+  "parameters": 255181986,
+  "peak_gpu_gb": 5.701105152,
+  "seconds": 1.6490675169043243
+}

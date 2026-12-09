@@ -1,0 +1,157 @@
+#usda 1.0
+(
+    customLayerData = {
+        string calibrationSource = "cam_cali.json"
+        string captureDateUTC = "2026-12-04T08:25:32.594616+00:00"
+        string distortionOrder = "OpenCV rational [k1,k2,p1,p2,k3,k4,k5,k6] (inferred from RGB coefficient layout)"
+        string mountConvention = "USD camera to OpenCV optical frame is a 180 degree X rotation"
+    }
+    doc = "Stock G2 RGB lens overrides from cam_cali.json. The GDK head RGB-D-to-link pose is treated as the head RGB optical mount, pending real-image verification. The wrist RGB cameras use stock USD mounts and their own measured lens settings."
+)
+
+def Scope "Render"
+{
+    def Scope "G2RGB"
+    {
+        def RenderVar "Color"
+        {
+            uniform token dataType = "color3f"
+            uniform string sourceName = "color"
+            uniform token sourceType = "raw"
+        }
+
+        def RenderProduct "kHeadColor"
+        {
+            rel camera = </genie/head_link3/head_front_Camera>
+            rel orderedVars = </Render/G2RGB/Color>
+            token productName = "kHeadColor"
+            uniform int2 resolution = (640, 400)
+        }
+
+        def RenderProduct "kHandLeftColor"
+        {
+            rel camera = </genie/gripper_l_base_link/Left_Camera>
+            rel orderedVars = </Render/G2RGB/Color>
+            token productName = "kHandLeftColor"
+            uniform int2 resolution = (1280, 1056)
+        }
+
+        def RenderProduct "kHandRightColor"
+        {
+            rel camera = </genie/gripper_r_base_link/Right_Camera>
+            rel orderedVars = </Render/G2RGB/Color>
+            token productName = "kHandRightColor"
+            uniform int2 resolution = (1280, 1056)
+        }
+    }
+}
+
+over "genie"
+{
+    over "head_link3"
+    {
+        over "head_front_Camera"
+        {
+            custom double g2:calibration:measuredFps = 30.075096130371094
+            custom string g2:calibration:mountSource = "kHeadRGBDToHeadLink3"
+            custom double g2:calibration:nominalFps = 30
+            custom string g2:calibration:resolutionSource = "GDK image"
+            custom string g2:calibration:stream = "kHeadColor"
+            float horizontalAperture = 4.053782
+            float horizontalApertureOffset = 0.0068265614
+            token omni:lensdistortion:model = "opencvPinhole"
+            float omni:lensdistortion:opencvPinhole:cx = 318.92224
+            float omni:lensdistortion:opencvPinhole:cy = 201.35155
+            float omni:lensdistortion:opencvPinhole:fx = 304.7031
+            float omni:lensdistortion:opencvPinhole:fy = 304.6586
+            int2 omni:lensdistortion:opencvPinhole:imageSize = (640, 400)
+            float omni:lensdistortion:opencvPinhole:k1 = -0.027858304
+            float omni:lensdistortion:opencvPinhole:k2 = 0.036332943
+            float omni:lensdistortion:opencvPinhole:k3 = -0.01402546
+            float omni:lensdistortion:opencvPinhole:k4 = 0
+            float omni:lensdistortion:opencvPinhole:k5 = 0
+            float omni:lensdistortion:opencvPinhole:k6 = 0
+            float omni:lensdistortion:opencvPinhole:p1 = -0.00054853
+            float omni:lensdistortion:opencvPinhole:p2 = 0.0002612858
+            float omni:lensdistortion:opencvPinhole:s1 = 0
+            float omni:lensdistortion:opencvPinhole:s2 = 0
+            float omni:lensdistortion:opencvPinhole:s3 = 0
+            float omni:lensdistortion:opencvPinhole:s4 = 0
+            float verticalAperture = 2.533984
+            float verticalApertureOffset = 0.008561998
+            quatd xformOp:orient = (0.6056351084068821, 0.36889508106459185, -0.38198333253204636, -0.5926308026917302)
+            double3 xformOp:translate = (0.10380916066193357, 0.021552407418646457, 0.10607392305520236)
+        }
+    }
+
+    over "gripper_l_base_link"
+    {
+        over "Left_Camera"
+        {
+            custom uniform string g2:calibration:captureDateUTC = "2026-12-04T10:05:13.226129+00:00"
+            custom uniform string g2:calibration:intrinsicsSource = "kHandLeftColor"
+            custom double g2:calibration:measuredFps = 30.08203887939453
+            custom string g2:calibration:mountSource = "stock Omnipicker wrist mount"
+            custom double g2:calibration:nominalFps = 30
+            custom string g2:calibration:resolutionSource = "kHandLeftColor GDK image"
+            custom string g2:calibration:stream = "kHandLeftColor"
+            float horizontalAperture = 5.06146
+            float horizontalApertureOffset = -0.006365095
+            token omni:lensdistortion:model = "opencvPinhole"
+            float omni:lensdistortion:opencvPinhole:cx = 641.6097
+            float omni:lensdistortion:opencvPinhole:cy = 533.2231
+            float omni:lensdistortion:opencvPinhole:fx = 488.0805
+            float omni:lensdistortion:opencvPinhole:fy = 487.86548
+            int2 omni:lensdistortion:opencvPinhole:imageSize = (1280, 1056)
+            float omni:lensdistortion:opencvPinhole:k1 = -0.04910981
+            float omni:lensdistortion:opencvPinhole:k2 = -0.010141783
+            float omni:lensdistortion:opencvPinhole:k3 = 0.0019982406
+            float omni:lensdistortion:opencvPinhole:k4 = 0
+            float omni:lensdistortion:opencvPinhole:k5 = 0
+            float omni:lensdistortion:opencvPinhole:k6 = 0
+            float omni:lensdistortion:opencvPinhole:p1 = 0.00035267006
+            float omni:lensdistortion:opencvPinhole:p2 = 0.00026023833
+            float omni:lensdistortion:opencvPinhole:s1 = 0
+            float omni:lensdistortion:opencvPinhole:s2 = 0
+            float omni:lensdistortion:opencvPinhole:s3 = 0
+            float omni:lensdistortion:opencvPinhole:s4 = 0
+            float verticalAperture = 4.177545
+            float verticalApertureOffset = 0.020662613
+        }
+    }
+
+    over "gripper_r_base_link"
+    {
+        over "Right_Camera"
+        {
+            custom double g2:calibration:measuredFps = 30.05927085876465
+            custom string g2:calibration:mountSource = "stock Omnipicker wrist mount"
+            custom double g2:calibration:nominalFps = 30
+            custom string g2:calibration:resolutionSource = "GDK image"
+            custom string g2:calibration:stream = "kHandRightColor"
+            float horizontalAperture = 5.0567517
+            float horizontalApertureOffset = -0.010616
+            token omni:lensdistortion:model = "opencvPinhole"
+            float omni:lensdistortion:opencvPinhole:cx = 642.6872
+            float omni:lensdistortion:opencvPinhole:cy = 524.74066
+            float omni:lensdistortion:opencvPinhole:fx = 488.53494
+            float omni:lensdistortion:opencvPinhole:fy = 488.16876
+            int2 omni:lensdistortion:opencvPinhole:imageSize = (1280, 1056)
+            float omni:lensdistortion:opencvPinhole:k1 = -0.048466902
+            float omni:lensdistortion:opencvPinhole:k2 = -0.010597425
+            float omni:lensdistortion:opencvPinhole:k3 = 0.002083718
+            float omni:lensdistortion:opencvPinhole:k4 = 0
+            float omni:lensdistortion:opencvPinhole:k5 = 0
+            float omni:lensdistortion:opencvPinhole:k6 = 0
+            float omni:lensdistortion:opencvPinhole:p1 = 0.00011647067
+            float omni:lensdistortion:opencvPinhole:p2 = 0.00016279766
+            float omni:lensdistortion:opencvPinhole:s1 = 0
+            float omni:lensdistortion:opencvPinhole:s2 = 0
+            float omni:lensdistortion:opencvPinhole:s3 = 0
+            float omni:lensdistortion:opencvPinhole:s4 = 0
+            float verticalAperture = 4.1749496
+            float verticalApertureOffset = -0.012886024
+        }
+    }
+}
+

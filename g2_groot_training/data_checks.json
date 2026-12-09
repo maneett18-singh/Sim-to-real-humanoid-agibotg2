@@ -1,0 +1,21 @@
+{
+  "train_episodes": 50,
+  "validation_episodes": 4,
+  "first_episode_frames": 747,
+  "columns": [
+    "language.annotation.human.task_description",
+    "state.left_arm",
+    "state.right_arm",
+    "state.left_gripper",
+    "state.right_gripper",
+    "action.left_arm",
+    "action.right_arm",
+    "action.left_gripper",
+    "action.right_gripper",
+    "video.head",
+    "video.wrist_left",
+    "video.wrist_right"
+  ],
+  "relative_statistics": "computed from train only",
+  "GPU_batch_verified": false
+}

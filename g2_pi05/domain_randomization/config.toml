@@ -1,0 +1,90 @@
+# All ranges are inclusive bounds. Lengths are metres, angles are degrees.
+# Each preview starts from the saved warehouse_scene.usda.
+
+[lighting]
+enabled = true
+intensity_scale = [0.70, 1.30]
+temperature_k = [4000, 6500]
+tilt_max_deg = 15
+size_scale = [0.90, 1.10]
+
+[materials]
+enabled = true
+tint_scale = [0.95, 1.05]
+roughness_scale = [0.85, 1.15]
+# Linear RGB in the range [0, 1]. Bin remains a matte gray plastic.
+bin_colors = [[0.35, 0.36, 0.36], [0.48, 0.49, 0.50], [0.245, 0.266, 0.288]]
+bin_color_hex = "#5f6769" # Fixed sRGB color. Use "" to sample bin_colors.
+table_finishes = ["gray_laminate", "painted_epoxy", "satin_steel", "powder_coat"]
+leg_finishes = ["metal032"] # Imported PBR material for the table legs
+# ambientCG Metal 038, CC0. Path is relative to domain_randomization/.
+fence_usd_asset = "materials/Metal038/Metal038_1K-JPG.usdc"
+
+[materials.finishes.metal032]
+# ambientCG Metal 032, CC0. Path is relative to domain_randomization/.
+usd_asset = "materials/Metal032/Metal032_1K-JPG.usdc"
+
+# Finish colors are listed as [tabletop RGB, leg RGB].
+[materials.finishes.gray_laminate]
+colors = [[0.59, 0.60, 0.61], [0.22, 0.23, 0.24]]
+roughness = 0.58
+metallic = 0.0
+texture_strength = 0.035
+
+[materials.finishes.painted_epoxy]
+colors = [[0.56, 0.57, 0.58], [0.16, 0.17, 0.18]]
+roughness = 0.50
+metallic = 0.0
+texture_strength = 0.04
+
+[materials.finishes.satin_steel]
+colors = [[0.57, 0.58, 0.59], [0.33, 0.34, 0.35]]
+roughness = 0.42
+metallic = 0.75
+texture_strength = 0.055
+
+[materials.finishes.powder_coat]
+colors = [[0.53, 0.54, 0.55], [0.12, 0.13, 0.14]]
+roughness = 0.64
+metallic = 0.0
+texture_strength = 0.045
+
+[layout]
+enabled = true
+table_xy_scale = [0.98, 1.02]
+table_height_offset_m = [-0.01, 0.01]
+# Offsets are measured from the warehouse scene. Positive moves a panel outward.
+fence_gap_offset_m = [-0.10, 0.10]      # Front/rear panels (X)
+fence_side_gap_offset_m = [0.80, 0.80]  # Left/right panels (Y), sampled per side
+fence_min_clearance_m = 0.20
+bin_xy_scale = [1.0, 1.0]
+bin_z_scale = [1.0, 1.0]
+bin_clearance_m = 0.001
+
+[spatial]
+enabled = true
+# X is toward/away from the table. Y is left/right.
+bin_x_offset_m = [-0.01, 0.01]
+bin_y_offset_m = [-0.01, 0.01]
+bin_yaw_offset_deg = [-2.0, 2.0]
+robot_base_x_offset_m = [-0.02, 0.02]
+robot_base_y_offset_m = [-0.02, 0.02]
+# Independent offset for each of the 14 arm joints.
+arm_joint_offset_deg = [-1.0, 1.0]
+
+[cameras]
+# Keep the head and wrist lenses at their original mounting poses.
+enabled = false
+mount_targets = ["kHandLeftColor", "kHandRightColor"]
+mount_offset_m = [0.002, 0.005]
+mount_offset_cone_deg = 20  # Offset directions within 20° of camera-forward
+mount_rotation_max_deg = 1.0
+
+[rgb]
+enabled = true
+brightness_scale = [0.85, 1.15]
+contrast_scale = [0.90, 1.10]
+noise_std = [0.0, 0.02]
+blur_probability = 0.10
+# Directional blur samples along a line in image space.
+blur_length_px = 3

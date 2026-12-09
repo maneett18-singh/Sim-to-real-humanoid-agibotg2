@@ -1,0 +1,22 @@
+{
+  "source_revision": "c56f54128d92f743889b7e4cecfc1ceafd88739e",
+  "train_episodes": 50,
+  "validation_episodes": 4,
+  "embodiment": "NEW_EMBODIMENT",
+  "inputs": [
+    "head RGB",
+    "left wrist RGB",
+    "right wrist RGB",
+    "16-D joints/grippers",
+    "language"
+  ],
+  "base_model": "/home/administrator/Maneet/physical_ai/g2_groot_training/.runtime/base_checkpoint_images",
+  "output": "/home/administrator/Maneet/physical_ai/g2_groot_training/outputs/groot_g2_54_v5",
+  "letter_box_transform": true,
+  "load_bf16": true,
+  "optimizer": "adamw_torch_fused",
+  "micro_batch": 1,
+  "effective_batch": 8,
+  "max_steps": 2000,
+  "GPU_batch_verified": false
+}

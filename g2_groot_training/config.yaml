@@ -1,0 +1,29 @@
+# Paths relative to this project. All robot angles are radians.
+source: ../genie_sim/datasets/g2_lerobot_v1
+act_manifest: ../g2_act_training/datasets/g2_lift_54/preparation.json
+repo: ../groot_g2_eval/external/Isaac-GR00T
+repo_revision: c56f54128d92f743889b7e4cecfc1ceafd88739e
+base_model: ../groot_g2_eval/external/checkpoint
+train_data: datasets/train
+validation_data: datasets/validation
+output: outputs/groot_g2_54_v5
+images:
+  letter_box_transform: true # pad mixed-aspect head/wrist views before resizing
+training:
+  load_bf16: true # frozen backbone weights in BF16; trainable head stays FP32
+  optimizer: adamw_torch_fused # avoids foreach optimizer temporary tensor lists
+  max_steps: 2000
+  micro_batch_size: 1
+  accumulation_steps: 8  # effective batch 8 on one GPU
+  learning_rate: 0.0001
+  warmup_ratio: 0.05
+  save_steps: 2000
+  save_total_limit: 1
+  save_only_model: true # limited storage; these checkpoints cannot resume optimizer state
+  tune_llm: false
+  tune_visual: false
+  tune_projector: true
+  tune_diffusion_model: true
+  gradient_checkpointing: true
+  workers: 2
+  minimum_free_disk_gb: 25

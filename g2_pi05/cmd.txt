@@ -1,0 +1,32 @@
+Keep the Windows reverse SSH tunnel on port 2223 open.
+
+Ubuntu terminal 1 — open the G2 shell and forward the WebSocket
+
+ssh -t -p 2223 -o ExitOnForwardFailure=yes \
+  -L 127.0.0.1:18765:127.0.0.1:8080 agi@127.0.0.1
+
+G2 shell — start the server
+
+Stop any previous WebSocket server you started with Ctrl+C.
+
+cd ~/app
+source ./env.sh
+export PYTHONPATH="$HOME/workspace/my_scripts/pi05_deps:${PYTHONPATH:-}"
+
+python3 ~/workspace/my_scripts/g2_websocket_robot.py \
+  --port 8080 --predictions-per-burst 10
+
+Leave the server running and copy the new session token.
+
+Ubuntu terminal 2 — start the π₀.₅ client
+
+cd /home/administrator/Maneet/physical_ai/g2_pi05
+.venv/bin/python run_websocket_g2.py --port 18765 \
+  --checkpoint outputs/train/g2_pi05_lora_v1/checkpoints/029000/pretrained_model \
+  --left-gripper 0.000 -0.785 --right-gripper 0.000 -0.785
+
+Paste the session token and press Enter for 10 live predictions in shadow mode.
+
+For a powered arm test, restart both Python commands with --execute.
+Use your verified joint limits and check clearance and the physical E-stop.
+Type ARM in the G2 shell and reconnect the Ubuntu client with the new token.

@@ -1,0 +1,1006 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Perspective = {
+                double3 position = (1.86, -2.31, 2.67)
+                double3 target = (-0.15, 0, 0.78)
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @rgb_camera_calibration.usda@,
+        @warehouse_background.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Scope "Materials"
+    {
+        def Material "LightGrayLaminate"
+        {
+            token outputs:surface.connect = </World/Materials/LightGrayLaminate/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.59, 0.6, 0.61)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.58
+                token outputs:surface
+            }
+        }
+
+        def Material "PowderCoatedSteel"
+        {
+            token outputs:surface.connect = </World/Materials/PowderCoatedSteel/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4, 0.4, 0.4)
+                float inputs:metallic = 0.65
+                float inputs:roughness = 0.48
+                token outputs:surface
+            }
+        }
+
+        def Material "FenceWire"
+        {
+            token outputs:surface.connect = </World/Materials/FenceWire/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.34, 0.34, 0.34)
+                float inputs:metallic = 0.65
+                float inputs:roughness = 0.48
+                token outputs:surface
+            }
+        }
+
+        def Material "DustySlateGrayPlastic"
+        {
+            token outputs:surface.connect = </World/Materials/DustySlateGrayPlastic/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.245, 0.266, 0.288)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.6
+                token outputs:surface
+            }
+        }
+
+        def Material "MatteBlackWristCamera"
+        {
+            token outputs:surface.connect = </World/Materials/MatteBlackWristCamera/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.018, 0.018, 0.018)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "Table"
+    {
+        def Cube "Top" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/LightGrayLaminate>
+            double size = 1
+            float3 xformOp:scale = (0.715, 1.2, 0.05)
+            double3 xformOp:translate = (0.14, 0, 0.775)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.055, 0.055, 0.75)
+            double3 xformOp:translate = (-0.1675, -0.55, 0.375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg2" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.055, 0.055, 0.75)
+            double3 xformOp:translate = (-0.1675, 0.55, 0.375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg3" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.055, 0.055, 0.75)
+            double3 xformOp:translate = (0.4475, -0.55, 0.375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg4" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.055, 0.055, 0.75)
+            double3 xformOp:translate = (0.4475, 0.55, 0.375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "Fence"
+    {
+        def Cube "Post1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.06, 0.06, 1.65)
+            double3 xformOp:translate = (-1.6799999999999997, -1.4, 0.825)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Post2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.06, 0.06, 1.65)
+            double3 xformOp:translate = (-1.6799999999999997, 1.4, 0.825)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Post3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.06, 0.06, 1.65)
+            double3 xformOp:translate = (1.5, -1.4, 0.825)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Post4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.06, 0.06, 1.65)
+            double3 xformOp:translate = (1.5, 1.4, 0.825)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "FrontBottomRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.03, 2.8, 0.045)
+            double3 xformOp:translate = (1.5, 0, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "FrontTopRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.03, 2.8, 0.045)
+            double3 xformOp:translate = (1.5, 0, 1.62)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def BasisCurves "FrontMesh" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            int[] curveVertexCounts = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+            rel material:binding = </World/Materials/FenceWire>
+            point3f[] points = [(1.5, -1.3096775, 0.15), (1.5, -1.3096775, 1.62), (1.5, -1.2193549, 0.15), (1.5, -1.2193549, 1.62), (1.5, -1.1290323, 0.15), (1.5, -1.1290323, 1.62), (1.5, -1.0387098, 0.15), (1.5, -1.0387098, 1.62), (1.5, -0.9483871, 0.15), (1.5, -0.9483871, 1.62), (1.5, -0.8580645, 0.15), (1.5, -0.8580645, 1.62), (1.5, -0.7677419, 0.15), (1.5, -0.7677419, 1.62), (1.5, -0.67741936, 0.15), (1.5, -0.67741936, 1.62), (1.5, -0.58709675, 0.15), (1.5, -0.58709675, 1.62), (1.5, -0.4967742, 0.15), (1.5, -0.4967742, 1.62), (1.5, -0.4064516, 0.15), (1.5, -0.4064516, 1.62), (1.5, -0.31612903, 0.15), (1.5, -0.31612903, 1.62), (1.5, -0.22580646, 0.15), (1.5, -0.22580646, 1.62), (1.5, -0.13548388, 0.15), (1.5, -0.13548388, 1.62), (1.5, -0.04516129, 0.15), (1.5, -0.04516129, 1.62), (1.5, 0.04516129, 0.15), (1.5, 0.04516129, 1.62), (1.5, 0.13548388, 0.15), (1.5, 0.13548388, 1.62), (1.5, 0.22580646, 0.15), (1.5, 0.22580646, 1.62), (1.5, 0.31612903, 0.15), (1.5, 0.31612903, 1.62), (1.5, 0.4064516, 0.15), (1.5, 0.4064516, 1.62), (1.5, 0.4967742, 0.15), (1.5, 0.4967742, 1.62), (1.5, 0.58709675, 0.15), (1.5, 0.58709675, 1.62), (1.5, 0.67741936, 0.15), (1.5, 0.67741936, 1.62), (1.5, 0.7677419, 0.15), (1.5, 0.7677419, 1.62), (1.5, 0.8580645, 0.15), (1.5, 0.8580645, 1.62), (1.5, 0.9483871, 0.15), (1.5, 0.9483871, 1.62), (1.5, 1.0387098, 0.15), (1.5, 1.0387098, 1.62), (1.5, 1.1290323, 0.15), (1.5, 1.1290323, 1.62), (1.5, 1.2193549, 0.15), (1.5, 1.2193549, 1.62), (1.5, 1.3096775, 0.15), (1.5, 1.3096775, 1.62), (1.5, -1.4, 0.22), (1.5, 1.4, 0.22), (1.5, -1.4, 0.29), (1.5, 1.4, 0.29), (1.5, -1.4, 0.36), (1.5, 1.4, 0.36), (1.5, -1.4, 0.43), (1.5, 1.4, 0.43), (1.5, -1.4, 0.5), (1.5, 1.4, 0.5), (1.5, -1.4, 0.57), (1.5, 1.4, 0.57), (1.5, -1.4, 0.64), (1.5, 1.4, 0.64), (1.5, -1.4, 0.71), (1.5, 1.4, 0.71), (1.5, -1.4, 0.78), (1.5, 1.4, 0.78), (1.5, -1.4, 0.85), (1.5, 1.4, 0.85), (1.5, -1.4, 0.92), (1.5, 1.4, 0.92), (1.5, -1.4, 0.99), (1.5, 1.4, 0.99), (1.5, -1.4, 1.06), (1.5, 1.4, 1.06), (1.5, -1.4, 1.13), (1.5, 1.4, 1.13), (1.5, -1.4, 1.2), (1.5, 1.4, 1.2), (1.5, -1.4, 1.27), (1.5, 1.4, 1.27), (1.5, -1.4, 1.34), (1.5, 1.4, 1.34), (1.5, -1.4, 1.41), (1.5, 1.4, 1.41), (1.5, -1.4, 1.48), (1.5, 1.4, 1.48), (1.5, -1.4, 1.55), (1.5, 1.4, 1.55)]
+            uniform token type = "linear"
+            float[] widths = [0.004] (
+                interpolation = "constant"
+            )
+        }
+
+        def Cube "RearBottomRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.03, 2.8, 0.045)
+            double3 xformOp:translate = (-1.6799999999999997, 0, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "RearTopRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (0.03, 2.8, 0.045)
+            double3 xformOp:translate = (-1.6799999999999997, 0, 1.62)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def BasisCurves "RearMesh" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            int[] curveVertexCounts = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+            rel material:binding = </World/Materials/FenceWire>
+            point3f[] points = [(-1.68, -1.3096775, 0.15), (-1.68, -1.3096775, 1.62), (-1.68, -1.2193549, 0.15), (-1.68, -1.2193549, 1.62), (-1.68, -1.1290323, 0.15), (-1.68, -1.1290323, 1.62), (-1.68, -1.0387098, 0.15), (-1.68, -1.0387098, 1.62), (-1.68, -0.9483871, 0.15), (-1.68, -0.9483871, 1.62), (-1.68, -0.8580645, 0.15), (-1.68, -0.8580645, 1.62), (-1.68, -0.7677419, 0.15), (-1.68, -0.7677419, 1.62), (-1.68, -0.67741936, 0.15), (-1.68, -0.67741936, 1.62), (-1.68, -0.58709675, 0.15), (-1.68, -0.58709675, 1.62), (-1.68, -0.4967742, 0.15), (-1.68, -0.4967742, 1.62), (-1.68, -0.4064516, 0.15), (-1.68, -0.4064516, 1.62), (-1.68, -0.31612903, 0.15), (-1.68, -0.31612903, 1.62), (-1.68, -0.22580646, 0.15), (-1.68, -0.22580646, 1.62), (-1.68, -0.13548388, 0.15), (-1.68, -0.13548388, 1.62), (-1.68, -0.04516129, 0.15), (-1.68, -0.04516129, 1.62), (-1.68, 0.04516129, 0.15), (-1.68, 0.04516129, 1.62), (-1.68, 0.13548388, 0.15), (-1.68, 0.13548388, 1.62), (-1.68, 0.22580646, 0.15), (-1.68, 0.22580646, 1.62), (-1.68, 0.31612903, 0.15), (-1.68, 0.31612903, 1.62), (-1.68, 0.4064516, 0.15), (-1.68, 0.4064516, 1.62), (-1.68, 0.4967742, 0.15), (-1.68, 0.4967742, 1.62), (-1.68, 0.58709675, 0.15), (-1.68, 0.58709675, 1.62), (-1.68, 0.67741936, 0.15), (-1.68, 0.67741936, 1.62), (-1.68, 0.7677419, 0.15), (-1.68, 0.7677419, 1.62), (-1.68, 0.8580645, 0.15), (-1.68, 0.8580645, 1.62), (-1.68, 0.9483871, 0.15), (-1.68, 0.9483871, 1.62), (-1.68, 1.0387098, 0.15), (-1.68, 1.0387098, 1.62), (-1.68, 1.1290323, 0.15), (-1.68, 1.1290323, 1.62), (-1.68, 1.2193549, 0.15), (-1.68, 1.2193549, 1.62), (-1.68, 1.3096775, 0.15), (-1.68, 1.3096775, 1.62), (-1.68, -1.4, 0.22), (-1.68, 1.4, 0.22), (-1.68, -1.4, 0.29), (-1.68, 1.4, 0.29), (-1.68, -1.4, 0.36), (-1.68, 1.4, 0.36), (-1.68, -1.4, 0.43), (-1.68, 1.4, 0.43), (-1.68, -1.4, 0.5), (-1.68, 1.4, 0.5), (-1.68, -1.4, 0.57), (-1.68, 1.4, 0.57), (-1.68, -1.4, 0.64), (-1.68, 1.4, 0.64), (-1.68, -1.4, 0.71), (-1.68, 1.4, 0.71), (-1.68, -1.4, 0.78), (-1.68, 1.4, 0.78), (-1.68, -1.4, 0.85), (-1.68, 1.4, 0.85), (-1.68, -1.4, 0.92), (-1.68, 1.4, 0.92), (-1.68, -1.4, 0.99), (-1.68, 1.4, 0.99), (-1.68, -1.4, 1.06), (-1.68, 1.4, 1.06), (-1.68, -1.4, 1.13), (-1.68, 1.4, 1.13), (-1.68, -1.4, 1.2), (-1.68, 1.4, 1.2), (-1.68, -1.4, 1.27), (-1.68, 1.4, 1.27), (-1.68, -1.4, 1.34), (-1.68, 1.4, 1.34), (-1.68, -1.4, 1.41), (-1.68, 1.4, 1.41), (-1.68, -1.4, 1.48), (-1.68, 1.4, 1.48), (-1.68, -1.4, 1.55), (-1.68, 1.4, 1.55)]
+            uniform token type = "linear"
+            float[] widths = [0.004] (
+                interpolation = "constant"
+            )
+        }
+
+        def Cube "LeftBottomRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (3.18, 0.03, 0.045)
+            double3 xformOp:translate = (-0.08999999999999997, 1.4, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "LeftTopRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (3.18, 0.03, 0.045)
+            double3 xformOp:translate = (-0.08999999999999997, 1.4, 1.62)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def BasisCurves "LeftMesh" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            int[] curveVertexCounts = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+            rel material:binding = </World/Materials/FenceWire>
+            point3f[] points = [(-1.5916667, 1.4, 0.15), (-1.5916667, 1.4, 1.62), (-1.5033333, 1.4, 0.15), (-1.5033333, 1.4, 1.62), (-1.4150001, 1.4, 0.15), (-1.4150001, 1.4, 1.62), (-1.3266666, 1.4, 0.15), (-1.3266666, 1.4, 1.62), (-1.2383333, 1.4, 0.15), (-1.2383333, 1.4, 1.62), (-1.15, 1.4, 0.15), (-1.15, 1.4, 1.62), (-1.0616666, 1.4, 0.15), (-1.0616666, 1.4, 1.62), (-0.97333336, 1.4, 0.15), (-0.97333336, 1.4, 1.62), (-0.885, 1.4, 0.15), (-0.885, 1.4, 1.62), (-0.7966667, 1.4, 0.15), (-0.7966667, 1.4, 1.62), (-0.7083333, 1.4, 0.15), (-0.7083333, 1.4, 1.62), (-0.62, 1.4, 0.15), (-0.62, 1.4, 1.62), (-0.53166664, 1.4, 0.15), (-0.53166664, 1.4, 1.62), (-0.44333333, 1.4, 0.15), (-0.44333333, 1.4, 1.62), (-0.355, 1.4, 0.15), (-0.355, 1.4, 1.62), (-0.26666668, 1.4, 0.15), (-0.26666668, 1.4, 1.62), (-0.17833334, 1.4, 0.15), (-0.17833334, 1.4, 1.62), (-0.09, 1.4, 0.15), (-0.09, 1.4, 1.62), (-0.001666667, 1.4, 0.15), (-0.001666667, 1.4, 1.62), (0.086666666, 1.4, 0.15), (0.086666666, 1.4, 1.62), (0.17500001, 1.4, 0.15), (0.17500001, 1.4, 1.62), (0.26333335, 1.4, 0.15), (0.26333335, 1.4, 1.62), (0.35166666, 1.4, 0.15), (0.35166666, 1.4, 1.62), (0.44, 1.4, 0.15), (0.44, 1.4, 1.62), (0.5283333, 1.4, 0.15), (0.5283333, 1.4, 1.62), (0.6166667, 1.4, 0.15), (0.6166667, 1.4, 1.62), (0.705, 1.4, 0.15), (0.705, 1.4, 1.62), (0.79333335, 1.4, 0.15), (0.79333335, 1.4, 1.62), (0.88166666, 1.4, 0.15), (0.88166666, 1.4, 1.62), (0.97, 1.4, 0.15), (0.97, 1.4, 1.62), (1.0583333, 1.4, 0.15), (1.0583333, 1.4, 1.62), (1.1466666, 1.4, 0.15), (1.1466666, 1.4, 1.62), (1.235, 1.4, 0.15), (1.235, 1.4, 1.62), (1.3233333, 1.4, 0.15), (1.3233333, 1.4, 1.62), (1.4116668, 1.4, 0.15), (1.4116668, 1.4, 1.62), (-1.68, 1.4, 0.22), (1.5, 1.4, 0.22), (-1.68, 1.4, 0.29), (1.5, 1.4, 0.29), (-1.68, 1.4, 0.36), (1.5, 1.4, 0.36), (-1.68, 1.4, 0.43), (1.5, 1.4, 0.43), (-1.68, 1.4, 0.5), (1.5, 1.4, 0.5), (-1.68, 1.4, 0.57), (1.5, 1.4, 0.57), (-1.68, 1.4, 0.64), (1.5, 1.4, 0.64), (-1.68, 1.4, 0.71), (1.5, 1.4, 0.71), (-1.68, 1.4, 0.78), (1.5, 1.4, 0.78), (-1.68, 1.4, 0.85), (1.5, 1.4, 0.85), (-1.68, 1.4, 0.92), (1.5, 1.4, 0.92), (-1.68, 1.4, 0.99), (1.5, 1.4, 0.99), (-1.68, 1.4, 1.06), (1.5, 1.4, 1.06), (-1.68, 1.4, 1.13), (1.5, 1.4, 1.13), (-1.68, 1.4, 1.2), (1.5, 1.4, 1.2), (-1.68, 1.4, 1.27), (1.5, 1.4, 1.27), (-1.68, 1.4, 1.34), (1.5, 1.4, 1.34), (-1.68, 1.4, 1.41), (1.5, 1.4, 1.41), (-1.68, 1.4, 1.48), (1.5, 1.4, 1.48), (-1.68, 1.4, 1.55), (1.5, 1.4, 1.55)]
+            uniform token type = "linear"
+            float[] widths = [0.004] (
+                interpolation = "constant"
+            )
+        }
+
+        def Cube "RightBottomRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (3.18, 0.03, 0.045)
+            double3 xformOp:translate = (-0.08999999999999997, -1.4, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "RightTopRail" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/PowderCoatedSteel>
+            double size = 1
+            float3 xformOp:scale = (3.18, 0.03, 0.045)
+            double3 xformOp:translate = (-0.08999999999999997, -1.4, 1.62)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def BasisCurves "RightMesh" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            int[] curveVertexCounts = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+            rel material:binding = </World/Materials/FenceWire>
+            point3f[] points = [(-1.5916667, -1.4, 0.15), (-1.5916667, -1.4, 1.62), (-1.5033333, -1.4, 0.15), (-1.5033333, -1.4, 1.62), (-1.4150001, -1.4, 0.15), (-1.4150001, -1.4, 1.62), (-1.3266666, -1.4, 0.15), (-1.3266666, -1.4, 1.62), (-1.2383333, -1.4, 0.15), (-1.2383333, -1.4, 1.62), (-1.15, -1.4, 0.15), (-1.15, -1.4, 1.62), (-1.0616666, -1.4, 0.15), (-1.0616666, -1.4, 1.62), (-0.97333336, -1.4, 0.15), (-0.97333336, -1.4, 1.62), (-0.885, -1.4, 0.15), (-0.885, -1.4, 1.62), (-0.7966667, -1.4, 0.15), (-0.7966667, -1.4, 1.62), (-0.7083333, -1.4, 0.15), (-0.7083333, -1.4, 1.62), (-0.62, -1.4, 0.15), (-0.62, -1.4, 1.62), (-0.53166664, -1.4, 0.15), (-0.53166664, -1.4, 1.62), (-0.44333333, -1.4, 0.15), (-0.44333333, -1.4, 1.62), (-0.355, -1.4, 0.15), (-0.355, -1.4, 1.62), (-0.26666668, -1.4, 0.15), (-0.26666668, -1.4, 1.62), (-0.17833334, -1.4, 0.15), (-0.17833334, -1.4, 1.62), (-0.09, -1.4, 0.15), (-0.09, -1.4, 1.62), (-0.001666667, -1.4, 0.15), (-0.001666667, -1.4, 1.62), (0.086666666, -1.4, 0.15), (0.086666666, -1.4, 1.62), (0.17500001, -1.4, 0.15), (0.17500001, -1.4, 1.62), (0.26333335, -1.4, 0.15), (0.26333335, -1.4, 1.62), (0.35166666, -1.4, 0.15), (0.35166666, -1.4, 1.62), (0.44, -1.4, 0.15), (0.44, -1.4, 1.62), (0.5283333, -1.4, 0.15), (0.5283333, -1.4, 1.62), (0.6166667, -1.4, 0.15), (0.6166667, -1.4, 1.62), (0.705, -1.4, 0.15), (0.705, -1.4, 1.62), (0.79333335, -1.4, 0.15), (0.79333335, -1.4, 1.62), (0.88166666, -1.4, 0.15), (0.88166666, -1.4, 1.62), (0.97, -1.4, 0.15), (0.97, -1.4, 1.62), (1.0583333, -1.4, 0.15), (1.0583333, -1.4, 1.62), (1.1466666, -1.4, 0.15), (1.1466666, -1.4, 1.62), (1.235, -1.4, 0.15), (1.235, -1.4, 1.62), (1.3233333, -1.4, 0.15), (1.3233333, -1.4, 1.62), (1.4116668, -1.4, 0.15), (1.4116668, -1.4, 1.62), (-1.68, -1.4, 0.22), (1.5, -1.4, 0.22), (-1.68, -1.4, 0.29), (1.5, -1.4, 0.29), (-1.68, -1.4, 0.36), (1.5, -1.4, 0.36), (-1.68, -1.4, 0.43), (1.5, -1.4, 0.43), (-1.68, -1.4, 0.5), (1.5, -1.4, 0.5), (-1.68, -1.4, 0.57), (1.5, -1.4, 0.57), (-1.68, -1.4, 0.64), (1.5, -1.4, 0.64), (-1.68, -1.4, 0.71), (1.5, -1.4, 0.71), (-1.68, -1.4, 0.78), (1.5, -1.4, 0.78), (-1.68, -1.4, 0.85), (1.5, -1.4, 0.85), (-1.68, -1.4, 0.92), (1.5, -1.4, 0.92), (-1.68, -1.4, 0.99), (1.5, -1.4, 0.99), (-1.68, -1.4, 1.06), (1.5, -1.4, 1.06), (-1.68, -1.4, 1.13), (1.5, -1.4, 1.13), (-1.68, -1.4, 1.2), (1.5, -1.4, 1.2), (-1.68, -1.4, 1.27), (1.5, -1.4, 1.27), (-1.68, -1.4, 1.34), (1.5, -1.4, 1.34), (-1.68, -1.4, 1.41), (1.5, -1.4, 1.41), (-1.68, -1.4, 1.48), (1.5, -1.4, 1.48), (-1.68, -1.4, 1.55), (1.5, -1.4, 1.55)]
+            uniform token type = "linear"
+            float[] widths = [0.004] (
+                interpolation = "constant"
+            )
+        }
+    }
+
+    def Xform "Lights"
+    {
+        def RectLight "Overhead1"
+        {
+            float inputs:colorTemperature = 5000
+            bool inputs:enableColorTemperature = 1
+            float inputs:height = 0.65
+            float inputs:intensity = 850
+            float inputs:width = 1.2
+            double3 xformOp:translate = (-0.55, 0, 2.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "Overhead2"
+        {
+            float inputs:colorTemperature = 5000
+            bool inputs:enableColorTemperature = 1
+            float inputs:height = 0.65
+            float inputs:intensity = 850
+            float inputs:width = 1.2
+            double3 xformOp:translate = (0.65, 0, 2.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Camera "Overview"
+    {
+        float focalLength = 26
+        matrix4d xformOp:transform = ( (0.7543945610702114, 0.6564212414507037, 0, 0), (-0.34477681532553817, 0.3962360414935288, 0.8509559019335362, -0), (0.5585855295670151, -0.6419565041292561, 0.5252371397421185, 0), (1.8600000000000003, -2.3100000000000005, 2.6700000000000004, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Xform "Bin" (
+        prepend references = @../genie_sim/output/g2_loaded_bin_lift_20261107/runtime/assets/bin.usdc@
+    )
+    {
+        float xformOp:rotateZ = 90
+        double3 xformOp:translate = (0.06, 0, 0.801)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+        over "Visual" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/DustySlateGrayPlastic>
+        }
+    }
+
+    over "Floor" (
+        active = false
+    )
+    {
+    }
+
+    over "BackWall" (
+        active = false
+    )
+    {
+    }
+
+    over "SideWall0" (
+        active = false
+    )
+    {
+    }
+
+    over "SideWall2" (
+        active = false
+    )
+    {
+    }
+}
+
+def Xform "genie" (
+    prepend references = @../GenieSimAssets/robot/G2_omnipicker/robot_fix.usda@
+)
+{
+    double3 xformOp:translate = (-0.71, 0, 0.04)
+
+    over "base_link"
+    {
+        over "FixedJoint"
+        {
+            point3f physics:localPos0 = (-0.71, 0, 0.04)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+        }
+    }
+
+    over "joints"
+    {
+        over "idx01_body_joint1"
+        {
+            float drive:angular:physics:targetPosition = -30.298008
+            float state:angular:physics:position = -30.298008
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx02_body_joint2"
+        {
+            float drive:angular:physics:targetPosition = 64.76715
+            float state:angular:physics:position = 64.76715
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx03_body_joint3"
+        {
+            float drive:angular:physics:targetPosition = -33.443546
+            float state:angular:physics:position = -33.443546
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx04_body_joint4"
+        {
+            float drive:angular:physics:targetPosition = -1.398017
+            float state:angular:physics:position = -1.398017
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx05_body_joint5"
+        {
+            float drive:angular:physics:targetPosition = -1.7303325
+            float state:angular:physics:position = -1.7303325
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx11_head_joint1"
+        {
+            float drive:angular:physics:targetPosition = 0.20053522
+            float state:angular:physics:position = 0.20053522
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx12_head_joint2"
+        {
+            float drive:angular:physics:targetPosition = 1.5011494
+            float state:angular:physics:position = 1.5011494
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx21_arm_l_joint1"
+        {
+            float drive:angular:physics:targetPosition = -37.918346
+            float state:angular:physics:position = -37.918346
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx61_arm_r_joint1"
+        {
+            float drive:angular:physics:targetPosition = 25.594025
+            float state:angular:physics:position = 25.594025
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx13_head_joint3"
+        {
+            float drive:angular:physics:targetPosition = 24.30487
+            float state:angular:physics:position = 24.30487
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx22_arm_l_joint2"
+        {
+            float drive:angular:physics:targetPosition = -58.63077
+            float state:angular:physics:position = -58.63077
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx62_arm_r_joint2"
+        {
+            float drive:angular:physics:targetPosition = -61.048653
+            float state:angular:physics:position = -61.048653
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx23_arm_l_joint3"
+        {
+            float drive:angular:physics:targetPosition = 54.96384
+            float state:angular:physics:position = 54.96384
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx63_arm_r_joint3"
+        {
+            float drive:angular:physics:targetPosition = -31.707485
+            float state:angular:physics:position = -31.707485
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx24_arm_l_joint4"
+        {
+            float drive:angular:physics:targetPosition = -59.513126
+            float state:angular:physics:position = -59.513126
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx64_arm_r_joint4"
+        {
+            float drive:angular:physics:targetPosition = -48.558174
+            float state:angular:physics:position = -48.558174
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx25_arm_l_joint5"
+        {
+            float drive:angular:physics:targetPosition = -43.344257
+            float state:angular:physics:position = -43.344257
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx65_arm_r_joint5"
+        {
+            float drive:angular:physics:targetPosition = 31.438194
+            float state:angular:physics:position = 31.438194
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx26_arm_l_joint6"
+        {
+            float drive:angular:physics:targetPosition = 9.0699215
+            float state:angular:physics:position = 9.0699215
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx66_arm_r_joint6"
+        {
+            float drive:angular:physics:targetPosition = 12.249838
+            float state:angular:physics:position = 12.249838
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx27_arm_l_joint7"
+        {
+            float drive:angular:physics:targetPosition = -75.83669
+            float state:angular:physics:position = -75.83669
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx67_arm_r_joint7"
+        {
+            float drive:angular:physics:targetPosition = 77.08574
+            float state:angular:physics:position = 77.08574
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx31_gripper_l_inner_joint1"
+        {
+            float drive:angular:physics:targetPosition = -45
+            float state:angular:physics:position = -45
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx41_gripper_l_outer_joint1"
+        {
+            float drive:angular:physics:targetPosition = 45
+            float state:angular:physics:position = 45
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx71_gripper_r_inner_joint1"
+        {
+            float drive:angular:physics:targetPosition = -45
+            float state:angular:physics:position = -45
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx81_gripper_r_outer_joint1"
+        {
+            float drive:angular:physics:targetPosition = 45
+            float state:angular:physics:position = 45
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx32_gripper_l_inner_joint3"
+        {
+            float drive:angular:physics:targetPosition = -5.1372685
+            float state:angular:physics:position = -5.1372685
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx42_gripper_l_outer_joint3"
+        {
+            float drive:angular:physics:targetPosition = 5.1301045
+            float state:angular:physics:position = 5.1301045
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx72_gripper_r_inner_joint3"
+        {
+            float drive:angular:physics:targetPosition = -5.135592
+            float state:angular:physics:position = -5.135592
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx82_gripper_r_outer_joint3"
+        {
+            float drive:angular:physics:targetPosition = 5.1388903
+            float state:angular:physics:position = 5.1388903
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx33_gripper_l_inner_joint4"
+        {
+            float drive:angular:physics:targetPosition = 1.9993123
+            float state:angular:physics:position = 1.9993123
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx43_gripper_l_outer_joint4"
+        {
+            float drive:angular:physics:targetPosition = -1.9933461
+            float state:angular:physics:position = -1.9933461
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx73_gripper_r_inner_joint4"
+        {
+            float drive:angular:physics:targetPosition = 1.9991319
+            float state:angular:physics:position = 1.9991319
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx83_gripper_r_outer_joint4"
+        {
+            float drive:angular:physics:targetPosition = -1.9946814
+            float state:angular:physics:position = -1.9946814
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx39_gripper_l_inner_joint0"
+        {
+            float drive:angular:physics:targetPosition = 22.48991
+            float state:angular:physics:position = 22.48991
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx49_gripper_l_outer_joint0"
+        {
+            float drive:angular:physics:targetPosition = -22.486635
+            float state:angular:physics:position = -22.486635
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx79_gripper_r_inner_joint0"
+        {
+            float drive:angular:physics:targetPosition = 22.481236
+            float state:angular:physics:position = 22.481236
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx89_gripper_r_outer_joint0"
+        {
+            float drive:angular:physics:targetPosition = -22.493069
+            float state:angular:physics:position = -22.493069
+            float state:angular:physics:velocity = 0
+        }
+    }
+
+    over "body_link1"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.863413089157597, 0, 0.5044976089847558, 0), (0, 1, 0, 0), (-0.5044976089847558, 0, 0.863413089157597, 0), (0.10199999809265137, 0, 0.14399999380111694, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "body_link2"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.8244311309083471, 0, -0.5659622870732501, 0), (0, 1, 0, 0), (0.5659622870732501, 0, 0.8244311309083471, 0), (-0.07961914835875694, 0, 0.45482871824907517, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "body_link3"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9998397992775614, 0, -0.017899044125480545, 0), (0, 1, 0, 0), (0.017899044125480545, 0, 0.9998397992775614, 0), (0.13544651803035967, 0, 0.768112544063053, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "body_link4"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9998397992775614, 0, -0.017899044125480545, 0), (-0.0004366933420270947, 0.9997023347686039, -0.024393670431632368, 0), (0.017893716202369167, 0.024397578941404534, 0.9995421817323504, 0), (0.13544651803035967, 0, 0.768112544063053, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "body_link5"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9993970731190646, -0.030186421484414663, -0.017154305553197507, 0), (0.02975407806530502, 0.9992464851575726, -0.024923016244438233, 0), (0.017893716202369167, 0.024397578941404534, 0.9995421817323504, 0), (0.13811268181490488, 0.003635239358247071, 0.9170443330732787, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "head_base_link"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9993970731190646, -0.030186421484414663, -0.017154305553197507, 0), (0.02975407806530502, 0.9992464851575726, -0.024923016244438233, 0), (0.017893716202369167, 0.024397578941404534, 0.9995421817323504, 0), (0.13399580268762235, 0.016128861802805313, 1.4130402530867967, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "head_link1"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9994950908788516, -0.026688881035164775, -0.017241430861943175, 0), (0.026256013207366726, 0.9993460170385874, -0.024862823644265113, 0), (0.017893716202369167, 0.024397578941404534, 0.9995421817323504, 0), (0.13399580268762235, 0.016128861802805313, 1.4130402530867967, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_base_link"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9993970731190646, -0.03018642148441444, -0.017154305553197514, 0), (-0.017893716202369167, -0.024397578941404534, -0.9995421817323504, 0), (0.0297540780653048, 0.9992464851575726, -0.02492301624443823, 0), (0.1436328931182852, 0.011161892263897941, 1.2254030880351883, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "head_link2"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9994950908788516, -0.026688881035164775, -0.017241430861943175, 0), (0.026715763864734607, 0.9996421845587966, 0.0013307184677775474, 0), (0.01719974622487452, -0.001790664571483306, 0.9998504699454775, 0), (0.16858152240409852, 0.016946618198948275, 1.4824332044160935, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_l_link1"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.7994080663638605, -0.008820450247689803, 0.6007236828108424, 0), (0.6000511963748405, -0.03779763957795265, -0.7990681448859401, 0), (0.0297540780653048, 0.9992464851575726, -0.02492301624443823, 0), (0.14568592445336026, 0.08010989801253823, 1.2236833999574024, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_r_link1"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9090637525224596, -0.016684943090233346, 0.41632283930125685, 0), (-0.4155932971008778, 0.03504383414705431, 0.9088752065564863, 0), (-0.029754079629623047, -0.9992464872904732, 0.02492292886168531, 0), (0.14157986178321014, -0.05778611348474236, 1.2271227761129742, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "head_link3"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9038288650122933, -0.02358637719685669, -0.42724356704497896, 0), (0.026715763864734607, 0.9996421845587966, 0.0013307184677775474, 0), (0.4270593058718117, -0.012616880012282844, 0.9041355891718024, 0), (0.1382468467295428, 0.01775662572945715, 1.4829564818369985, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_l_link2"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.3907297064843064, -0.8577787252777385, 0.3339849621339045, 0), (0.6980463657784471, 0.5126278091251966, 0.49994399739871204, 0), (-0.6000513042183894, 0.03779401768003475, 0.7990682352173754, 0), (0.15087801117861788, 0.2544784131269991, 1.2193343335365874, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_r_link2"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.46608328650225667, 0.8662950975748218, 0.17971970943968762, 0), (0.7810560680566262, -0.4983018498923159, 0.37635978125434577, 0), (0.4155932971008778, -0.03504383414705409, -0.9088752065564863, 0), (0.136387774784979, -0.23215462897139438, 1.2314718272854985, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_l_link3"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.715629176526147, -0.5233918830512395, -0.46253196479874326, 0), (0.024558429901870238, 0.68064220154208, -0.7322042590703124, 0), (0.6980485407371491, 0.512627672132541, 0.49994110106962436, 0), (0.15087801117861788, 0.2544784131269991, 1.2193343335365874, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_r_link3"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.6149455251017134, 0.718575587569781, -0.32479397486117634, 0), (-0.10859751244527333, 0.48512306824417273, 0.8676763157699183, 0), (0.7810560680566261, -0.4983018498923159, 0.376359781254346, 0), (0.136387774784979, -0.23215462897139438, 1.2314718272854985, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_l_link4"
+    {
+        matrix4d xformOp:transform:startPose = ( (-0.2384720612757017, -0.7072905563232615, -0.6654856459209684, 0), (0.970838727715075, -0.19095479317444713, -0.1449428567825199, 0), (-0.024560960068610187, -0.6806440596226744, 0.7322024469645485, 0), (0.36409926732599307, 0.3921815017841116, 1.3544918547739804, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_r_link4"
+    {
+        matrix4d xformOp:transform:startPose = ( (-0.17849417324517924, 0.8491369923887131, -0.49709777536674915, 0), (0.9779296551430574, 0.20885874847468283, 0.0056225241102667856, 0), (0.10859751244527316, -0.4851230682441726, -0.8676763157699184, 0), (0.37161988566500115, -0.3622329001086376, 1.333640793389127, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_l_link5"
+    {
+        matrix4d xformOp:transform:startPose = ( (-0.19028283140869048, -0.9815531104574475, 0.018599339300114537, 0), (-0.14582330402044036, 0.009523681626150526, -0.9892648095898514, 0), (0.9708388167330625, -0.19095232609107635, -0.14494551074370393, 0), (0.36839176424417314, 0.40491273124987887, 1.3664705958848993, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_r_link5"
+    {
+        matrix4d xformOp:transform:startPose = ( (-0.20893394499337065, 0.9775162447249979, 0.02843585638319346, 0), (0.00044296872185563274, -0.02898300336969234, 0.9995798063658472, 0), (0.9779296551430574, 0.20885874847468294, 0.005622524110266978, 0), (0.37483278064510633, -0.37751736531367186, 1.342588552960547, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_l_link6"
+    {
+        matrix4d xformOp:transform:startPose = ( (-0.03486085340410544, -0.9993821262371109, -0.004481814111280326, 0), (0.9886967741307311, -0.03383309664918477, -0.14606166641049745, 0), (0.14581978508906826, -0.00952298949477187, 0.9892653349570372, 0), (0.6732351628828592, 0.34495369885411126, 1.3209577039908373, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_r_link6"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.003315254164082737, 0.9995744538357497, 0.028981379000845266, 0), (0.9999944064186257, -0.003301023270973674, -0.0005388662408244158, 0), (-0.0004429687218558499, 0.028983003369692294, -0.9995798063658472, 0), (0.6819027026189167, -0.311935716101606, 1.3443540255901534, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_l_link7"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.10053363268649354, 0.0009594252302966687, -0.994933197859074, 0), (0.9943228465939664, -0.03513215933060369, 0.10043808103522997, 0), (-0.03485778880146407, -0.9993822146126056, -0.00448594202770927, 0), (0.6732351628828592, 0.34495369885411126, 1.3209577039908373, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_r_link7"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.22305966740192815, 0.027512141363234398, -0.9744164750537376, 0), (-0.9747991556563688, 0.009695015037250414, -0.22287353547484895, 0), (0.003315254164082737, 0.9995744538357497, 0.028981379000845266, 0), (0.6819027026189167, -0.311935716101606, 1.3443540255901534, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_l_end_link"
+    {
+        matrix4d xformOp:transform:startPose = ( (-0.03485815319860112, -0.9993822180835921, -0.004482335764101924, 0), (-0.9943221187072963, 0.03513216624993539, -0.1004452843294262, 0), (0.10054070521443123, 0.0009555484844869117, -0.9949324869166135, 0), (0.6820821225113325, 0.3450381282739199, 1.23340358305366, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "arm_r_end_link"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.0033152541640826885, 0.9995744538357499, 0.02898137900084549, 0), (0.9747991751568615, -0.009695012632062504, 0.22287345028865127, 0), (0.22305958218227545, 0.02751214221079924, -0.9744164945379581, 0), (0.7015319532439233, -0.30951464767476017, 1.2586053762500624, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_l_base_link"
+    {
+        matrix4d xformOp:transform:startPose = ( (-0.9943221187072963, 0.03513216624993539, -0.10044528432942643, 0), (0.03485815319860112, 0.9993822180835921, 0.004482335764101924, 0), (0.10054070521443145, 0.0009555484844869039, -0.9949324869166135, 0), (0.6826220260894498, 0.3450432595691971, 1.228060795686834, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+
+        over "Cam_L"
+        {
+            over "Cam"
+            {
+                over "mesh_" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/MatteBlackWristCamera>
+                }
+            }
+        }
+    }
+
+    over "gripper_r_base_link"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.9747991751568615, -0.009695012632062497, 0.22287345028865105, 0), (-0.0033152541640826885, -0.9995744538357499, -0.02898137900084549, 0), (0.22305958218227523, 0.027512142210799242, -0.9744164945379581, 0), (0.7027297831805317, -0.30936690747351925, 1.253372759760497, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+
+        over "Cam_R"
+        {
+            over "Cam"
+            {
+                over "mesh_" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/MatteBlackWristCamera>
+                }
+            }
+        }
+    }
+
+    over "gripper_l_inner_link1"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.05569023873189068, -0.7062597941549951, -0.7057589535175085, 0), (0.08649579015291398, 0.7076111437812614, -0.7012880631255585, 0), (0.9946944634388026, -0.02199027868670319, 0.10049553247519562, 0), (0.6876228418337885, 0.325609294402918, 1.1717597056053348, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_l_outer_link1"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.08649579015291396, 0.7076111437812616, -0.7012880631255584, 0), (-0.0556902387318907, 0.706259794154995, 0.7057589535175086, 0), (0.9946944634388026, -0.02199027868670319, 0.10049553247519562, 0), (0.688982309836583, 0.3645852017123437, 1.1719345167037414, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_l_center_link"
+    {
+        matrix4d xformOp:transform:startPose = ( (-0.034858153198600896, -0.9993822180835921, -0.004482335764101901, 0), (-0.9943221187072963, 0.03513216624993517, -0.10044528432942643, 0), (0.10054070521443145, 0.0009555484844869039, -0.9949324869166135, 0), (0.6970073898003277, 0.3451799794426395, 1.0857058593300783, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_r_inner_link1"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.15100894013094296, 0.7262889389812238, -0.6705972540311048, 0), (0.16444494620850642, -0.6873808943367741, -0.7074357679445248, 0), (-0.9747585135134815, -0.0034472038386948343, -0.22323520582265638, 0), (0.7153972968119898, -0.28832076921370936, 1.1988833656795947, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_r_outer_link1"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.1644449462085064, -0.6873808943367742, -0.7074357679445247, 0), (-0.151008940130943, -0.7262889389812237, 0.6705972540311049, 0), (-0.9747585135134815, -0.0034472038386948343, -0.22323520582265638, 0), (0.7152680018969229, -0.3273041737176239, 1.1977530918752415, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_r_center_link"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.003315254164082472, 0.9995744538357499, 0.02898137900084544, 0), (0.9747991751568615, -0.009695012632062275, 0.22287345028865105, 0), (0.22305958218227523, 0.027512142210799242, -0.9744164945379581, 0), (0.7346451473312487, -0.3054304702730476, 1.1139532515134518, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_l_inner_link3"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.06321156067281793, -0.640061740335526, -0.7657187911733417, 0), (-0.08116180163520628, -0.7680087196648481, 0.6352758207850256, 0), (-0.9946944558770969, 0.021990340548034032, -0.10049559378374491, 0), (0.6877364136833914, 0.29069287378160835, 1.1629952253492135, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_l_outer_link3"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.0911289883793438, 0.6416245345155155, -0.7615861502054149, 0), (0.04773282094772206, -0.7667035813373547, -0.6402243326903839, 0), (-0.9946944683073944, 0.021990340429895297, -0.10049547077578795, 0), (0.6906177683048504, 0.3995182452851833, 1.1633909118401111, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_r_inner_link3"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.16512269349782963, 0.6618438244882511, -0.7312299556765899, 0), (-0.1502674562182564, 0.7496338234009727, 0.6445687103908594, 0), (0.9747585278897118, 0.003447143745948476, 0.2232351439766565, 0), (0.7170056064181197, -0.2531617007768596, 1.191317740220128, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_r_outer_link3"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.17730989099282796, -0.6195640091111226, -0.7646578588952484, 0), (0.13567265246132856, 0.7849385681934601, -0.6045364964470793, 0), (0.9747585003118573, 0.003447140344499182, 0.2232352644481295, 0), (0.7175400904946467, -0.3619846343037169, 1.1883675333585773, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_l_inner_link4"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.060341547931842904, -0.6664660051136456, -0.7430894708048598, 0), (-0.08331768744123315, -0.7452110365194812, 0.6616031091288833, 0), (-0.9946944558770969, 0.021990340548034032, -0.10049559378374491, 0), (0.6901591674523665, 0.2911846924150823, 1.1391226913167316, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_l_outer_link4"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.08941353233179786, 0.667904854272109, -0.7388560928054275, 0), (0.05087371575401593, -0.7439217234141845, -0.666327497915139, 0), (-0.9946944683073944, 0.021990340429895297, -0.10049547077578795, 0), (0.693020157873087, 0.39907528423302613, 1.13951536341931, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_r_inner_link4"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.15978020921209996, 0.6875914894364831, -0.7082995329651552, 0), (-0.15593619544679602, 0.7260895680661681, 0.669684882683689, 0), (0.9747585278897118, 0.003447143745948476, 0.2232351439766565, 0), (0.7223625090399648, -0.2529696507552117, 1.167923804817666, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_r_outer_link4"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.1724801315115827, -0.6465097330697497, -0.743152588153893, 0), (0.14176201996137086, 0.7628979501017994, -0.6307854210640458, 0), (0.9747585003118573, 0.003447140344499182, 0.2232352644481295, 0), (0.7228880785496143, -0.36085496197197336, 1.1649980582529584, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_l_inner_link2"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.023881644107111223, -0.9008378751640287, -0.4334983157345585, 0), (-0.10006301275749793, -0.43359837129830114, 0.8955332745830009, 0), (-0.9946944558770969, 0.021990340548034032, -0.10049559378374491, 0), (0.6909923443081559, 0.2986368026137095, 1.1325066603733225, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_l_outer_link2"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.06315774751224076, 0.9016494208263962, -0.42783106578719127, 0), (0.08120353223751978, -0.43190826207795785, -0.8982545516171616, 0), (-0.9946944683073944, 0.021990340429895297, -0.10049547077578795, 0), (0.6935288950192561, 0.39163606716516375, 1.1328520885890945, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_r_inner_link2"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.08801066899471902, 0.9129805837684014, -0.3983975097876637, 0), (-0.20518268554969693, 0.4079884445200682, 0.8896322243987747, 0), (0.9747585278897118, 0.003447143745948476, 0.2232351439766565, 0), (0.7239218709595783, -0.2602305462735797, 1.1612269561405153, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+
+    over "gripper_r_outer_link2"
+    {
+        matrix4d xformOp:transform:startPose = ( (0.10512471515271421, -0.8891901738996826, -0.4452972365783493, 0), (0.19696360154567055, 0.4575248101072759, -0.8671080600493002, 0), (0.9747585003118573, 0.003447140344499182, 0.2232352644481295, 0), (0.7243056987175418, -0.35322598264147637, 1.1586902041833096, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform:startPose"]
+    }
+}
+

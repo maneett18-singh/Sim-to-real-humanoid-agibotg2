@@ -1,0 +1,13 @@
+diff --git a/3D-Diffusion-Policy/diffusion_policy_3d/policy/dp3.py b/3D-Diffusion-Policy/diffusion_policy_3d/policy/dp3.py
+index 6cb055d..2a01692 100644
+--- a/3D-Diffusion-Policy/diffusion_policy_3d/policy/dp3.py
++++ b/3D-Diffusion-Policy/diffusion_policy_3d/policy/dp3.py
+@@ -8,7 +8,7 @@ from diffusers.schedulers.scheduling_ddpm import DDPMScheduler
+ from termcolor import cprint
+ import copy
+ import time
+-import pytorch3d.ops as torch3d_ops
++# G2 compatibility: unused PyTorch3D import removed; policy math is unchanged.
+ 
+ from diffusion_policy_3d.model.common.normalizer import LinearNormalizer
+ from diffusion_policy_3d.policy.base_policy import BasePolicy

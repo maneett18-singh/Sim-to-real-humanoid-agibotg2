@@ -1,0 +1,48 @@
+# All paths are relative to this project. Angles: radians; distances: metres.
+seed: 0 # official scripts/train_policy.sh launch seed (YAML alone defaults to 42)
+data:
+  act_manifest: ../g2_act_training/datasets/g2_lift_54/preparation.json
+  lerobot_source: ../genie_sim/datasets/g2_lerobot_v1
+  output: datasets/g2_head4096_54.zarr
+  capture: datasets/capture_head4096
+  num_episodes: 54
+  validation_episodes: [4, 23, 34, 40]
+  fps: 30
+point_cloud:
+  num_points: 4096
+  # Official head-camera representation: optical +X right, +Y down, +Z forward.
+  # No robot-base workspace crop. Same near/far and voxel size as RealSense wrapper.
+  depth_range_m: [0.1, 1.0]
+  voxel_size_m: 0.005
+  frame: camera_optical
+  cameras: [head] # depth-derived XYZ only; no RGB or wrist points
+policy:
+  horizon: 16
+  observation_steps: 2
+  action_steps: 15
+  inference_steps: 10
+  down_dims: [256, 512, 1024] # official iDP3 UNet widths
+  encoder_output_dim: 128 # official multistage PointNet
+  diffusion_train_steps: 50
+  prediction_type: sample # official iDP3 predicts clean actions, not epsilon
+training:
+  device: cuda:0
+  epochs: 301
+  max_steps: 10000 # comparison run: optimizer updates; null restores GitHub's 301 epochs
+  save_every_steps: 1000 # additional resumable checkpoints for the shorter run
+  batch_size: 64
+  learning_rate: 0.0001
+  weight_decay: 0.000001
+  ema_decay: 0.9999
+  ema_power: 0.75
+  optimizer_betas: [0.95, 0.999]
+  warmup_steps: 500
+  num_workers: 8
+  cpu_threads: 8
+  checkpoint_every_epochs: 100
+  validate_every_epochs: 100 # official trainer reports action MSE on training data
+  log_every: 10
+  reserve_disk_gb: 10
+tensorboard:
+  host: 127.0.0.1
+  port: 6009

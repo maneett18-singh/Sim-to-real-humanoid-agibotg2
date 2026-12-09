@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "signature": "8bbb668ee278206a1e09abf19a8b3a3198a495cd4aa616e2c47123de7222b593",
+  "episodes": 10,
+  "frames": 5898,
+  "train_frames": 5898,
+  "validation_frames": 0,
+  "held_out": [],
+  "action_timing": "same next-command labels as ACT",
+  "all_arrays_finite": true,
+  "camera_poses_and_timestamps_preserved": true
+}

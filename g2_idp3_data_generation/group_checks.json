@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "total": 100,
+  "per_group": 10,
+  "per_family_per_group": 5,
+  "checks": [
+    "placement axes",
+    "isolated overrides",
+    "higher approach",
+    "100 exact quotas",
+    "stable unique seeds",
+    "per-family exhaustion",
+    "no quota borrowing",
+    "atomic-rename resume recovery"
+  ]
+}

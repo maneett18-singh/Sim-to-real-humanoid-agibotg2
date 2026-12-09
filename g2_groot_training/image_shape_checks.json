@@ -1,0 +1,29 @@
+{
+  "train": [
+    3,
+    3,
+    256,
+    256
+  ],
+  "eval": [
+    3,
+    3,
+    256,
+    256
+  ],
+  "native_sizes_wh": {
+    "head": [
+      640,
+      400
+    ],
+    "wrist_left": [
+      1280,
+      1056
+    ],
+    "wrist_right": [
+      1280,
+      1056
+    ]
+  },
+  "loaded_processor_letterbox": true
+}

@@ -1,0 +1,39 @@
+mkdir -p failed for path /home/administrator/.config/matplotlib: [Errno 30] Read-only file system: '/home/administrator/.config/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-wa6l3pn7 because there was an issue with the default path (/home/administrator/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+usage: evaluate.py [-h] [OPTIONS]
+
+Configuration for evaluating a policy.
+
+╭─ options ──────────────────────────────────────────────────────────────────╮
+│ -h, --help              show this help message and exit                    │
+│ --host STR              Host to connect to. (default: 127.0.0.1)           │
+│ --port INT              Port to connect to. (default: 5555)                │
+│ --steps INT             Maximum number of steps to evaluate (will be       │
+│                         capped by trajectory length). (default: 400)       │
+│ --traj-ids [INT [INT ...]]                                                 │
+│                         List of trajectory IDs to evaluate. (default: 0 1  │
+│                         2 3)                                               │
+│ --execution-horizon INT                                                    │
+│                         How many steps of each predicted action chunk to   │
+│                         execute before re-planning                         │
+│                         (must be <= the model's predicted chunk length).   │
+│                         (default: 8)                                       │
+│ --dataset-path STR      Path to the dataset. (default:                     │
+│                         /home/administrator/Maneet/physical_ai/g2_groot_tr │
+│                         aining/datasets/validation)                        │
+│ --embodiment-tag STR    Embodiment tag (name or value, case-insensitive).  │
+│                         Run with --help to see known tags. (default:       │
+│                         NEW_EMBODIMENT)                                    │
+│ --model-path {None}|STR                                                    │
+│                         Path to the model checkpoint. (default:            │
+│                         /home/administrator/Maneet/physical_ai/g2_groot_tr │
+│                         aining/outputs/groot_g2_54_v1/checkpoint-2000)     │
+│ --denoising-steps INT   Number of denoising steps to use. (default: 4)     │
+│ --save-plot-path {None}|STR                                                │
+│                         Path to save the plot to. (default:                │
+│                         /home/administrator/Maneet/physical_ai/g2_groot_tr │
+│                         aining/outputs/open_loop)                          │
+│ --modality-keys {None}|{[STR [STR ...]]}                                   │
+│                         List of modality keys to plot. If None, plot all   │
+│                         keys. (default: None)                              │
+╰────────────────────────────────────────────────────────────────────────────╯

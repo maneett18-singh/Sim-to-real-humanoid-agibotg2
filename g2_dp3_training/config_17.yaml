@@ -1,0 +1,40 @@
+# All paths are relative to this project. Angles: radians; distances: metres.
+seed: 42
+data:
+  act_manifest: ../g2_act_training/datasets/g2_lift_54/preparation.json
+  lerobot_source: ../genie_sim/datasets/g2_lerobot_v1
+  output: datasets/g2_lift_17.zarr
+  capture: datasets/capture
+  num_episodes: 17
+  validation_episodes: [4]
+  fps: 30
+point_cloud:
+  num_points: 1024
+  # Robot base is at world [-0.71, 0, 0]. Include both hands and full lift.
+  crop_min: [0.25, -0.60, 0.70]
+  crop_max: [1.35, 0.60, 1.50]
+  depth_range_m: [0.05, 3.0]
+  candidate_limit: 8192 # deterministic image-grid thinning before exact FPS
+  frame: robot_base
+policy:
+  horizon: 16
+  observation_steps: 2
+  action_steps: 8
+  inference_steps: 10
+training:
+  device: cuda:0
+  steps: 10000
+  batch_size: 16
+  learning_rate: 0.0001
+  weight_decay: 0.000001
+  ema_decay: 0.999
+  num_workers: 2
+  cpu_threads: 8
+  save_every: 1000
+  validate_every: 500
+  validation_batches: 20
+  log_every: 10
+  reserve_disk_gb: 10
+tensorboard:
+  host: 127.0.0.1
+  port: 6007

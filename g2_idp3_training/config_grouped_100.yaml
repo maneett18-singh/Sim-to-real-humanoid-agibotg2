@@ -1,0 +1,55 @@
+# New grouped experiment. 300 full epochs explicitly requested; upstream YAML uses 301.
+# All 100 episodes train; four reserved outer-size scenes are physical tests only.
+seed: 0
+data:
+  act_manifest: ../g2_act_training/datasets/g2_lift_54/preparation.json
+  lerobot_source: ../genie_sim/datasets/g2_lerobot_v1
+  output: ../g2_idp3_data_generation/datasets/grouped_100/dataset.zarr
+  capture: datasets/capture_head4096
+  num_episodes: 100
+  validation_episodes: []
+  fps: 30
+point_cloud:
+  num_points: 4096
+  depth_range_m:
+  - 0.1
+  - 1.0
+  voxel_size_m: 0.005
+  frame: camera_optical
+  cameras:
+  - head
+policy:
+  horizon: 16
+  observation_steps: 2
+  action_steps: 15
+  inference_steps: 10
+  down_dims:
+  - 256
+  - 512
+  - 1024
+  encoder_output_dim: 128
+  diffusion_train_steps: 50
+  prediction_type: sample
+training:
+  device: cuda:0
+  epochs: 300
+  max_steps: null
+  save_every_steps: 1000
+  batch_size: 64
+  learning_rate: 0.0001
+  weight_decay: 1.0e-06
+  ema_decay: 0.9999
+  ema_power: 0.75
+  optimizer_betas:
+  - 0.95
+  - 0.999
+  warmup_steps: 500
+  num_workers: 8
+  cpu_threads: 8
+  checkpoint_every_epochs: 100
+  validate_every_epochs: 100
+  log_every: 10
+  reserve_disk_gb: 10
+tensorboard:
+  host: 127.0.0.1
+  port: 6009

@@ -1,0 +1,36 @@
+# Paths are relative to this project's directory; normal adjustments live here.
+seed: 42
+data:
+  source: ../genie_sim/datasets/g2_lerobot_v1
+  output: datasets/g2_lift_54
+  repo_id: local/g2_loaded_bin_lift_54
+  num_episodes: 54
+  validation_episodes: 4
+  image_size: [320, 320]  # height, width; preserve aspect ratio with black padding
+  fps: 30
+policy:
+  chunk_size: 50         # predict 50 future actions = 1.67 seconds at 30 Hz
+  n_action_steps: 10     # replan after 10 actions during deployment
+  vision_backbone: resnet18
+  pretrained_backbone_weights: ResNet18_Weights.IMAGENET1K_V1
+  kl_weight: 10.0
+training:
+  device: cuda:0
+  steps: 10000
+  batch_size: 16
+  num_workers: 4
+  cpu_threads: 8
+  learning_rate: 0.0001
+  backbone_learning_rate: 0.00001
+  weight_decay: 0.0001
+  grad_clip_norm: 10.0
+  amp_dtype: bfloat16    # native RTX 5090 support; model parameters remain float32
+  log_every: 10
+  validate_every: 500
+  validation_batches: 20 # fixed held-out subset, up to 320 frames at batch size 16
+  save_every: 1000
+  keep_last_checkpoints: 2  # plus best validation checkpoint and final model
+  output: outputs
+tensorboard:
+  host: 127.0.0.1
+  port: 6006

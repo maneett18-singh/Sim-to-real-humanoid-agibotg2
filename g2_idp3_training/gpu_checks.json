@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "precision": "float32",
+  "batch_size": 64,
+  "points": 4096,
+  "updates": 5,
+  "seconds": 0.5363813939038664,
+  "updates_per_second": 9.321725281351073,
+  "peak_gpu_gib": 8.847866535186768,
+  "losses": [
+    0.5186704397201538,
+    0.23624470829963684,
+    0.16051144897937775,
+    0.15415364503860474,
+    0.1512378454208374
+  ],
+  "prediction_shape": [
+    1,
+    15,
+    16
+  ],
+  "training_started": false,
+  "train_frames": 37911,
+  "estimated_full_training_seconds": 19148.064828416565
+}

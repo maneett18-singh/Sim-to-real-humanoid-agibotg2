@@ -1,0 +1,12 @@
+{
+  "recipe": "https://github.com/NVIDIA/Isaac-GR00T/blob/main/getting_started/finetune_new_embodiment.md",
+  "source_revision": "c56f54128d92f743889b7e4cecfc1ceafd88739e",
+  "base_checkpoint": "nvidia/GR00T-N1.7-3B",
+  "base_checkpoint_revision": "2fc962b973bccdd5d8ce4f67cc63b264d6886495",
+  "data": "Same first 54 source demonstrations as ACT; 50 train and 4 held out",
+  "backbone": "Frozen language and visual encoders; trained projector and diffusion action head",
+  "tracking": "Local TensorBoard; no W&B",
+  "gpu_training_started": false,
+  "gpu_batch_verified": false,
+  "cpu_checks": ["G2 NEW_EMBODIMENT registration", "configuration validation", "train-only relative statistics", "complete episode decoded with 3 RGB views", "official open-loop evaluation CLI"]
+}

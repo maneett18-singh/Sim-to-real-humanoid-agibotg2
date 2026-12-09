@@ -1,0 +1,22 @@
+{
+  "dataset_checks": "datasets/g2_lift_54/checks.json",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "checks": {
+    "smoke_gpu": {
+      "last_train_step": 5,
+      "validation_l1": 0.6277342438697815,
+      "tensorboard_verified": true
+    },
+    "smoke_full_batch": {
+      "last_train_step": 5,
+      "validation_l1": 0.6308788061141968,
+      "tensorboard_verified": true
+    },
+    "smoke_resume": {
+      "last_train_step": 6,
+      "validation_l1": 0.6057744026184082,
+      "tensorboard_verified": true
+    }
+  },
+  "checkpoint_resume_verified": true
+}

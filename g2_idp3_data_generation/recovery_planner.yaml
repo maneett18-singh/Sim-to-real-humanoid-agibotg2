@@ -1,0 +1,54 @@
+# Applies ONLY to missing quotas in the named scenario/bin family.
+# Object sampling, masses, friction, limits and validation remain unchanged.
+version: full_path_preflight_v1
+profiles:
+  farther/original:
+    use_successful_joint_seeds: true
+    joint_limit_headroom_rad: 0.0
+    wrist_stop_backoff_rad: 0.005
+    approach_candidates: 6
+    pregrasp_clearances_m: [0.10, 0.06]
+    grasp_x_offsets_m: [-0.08, -0.06, -0.10]
+    grasp_pitches_deg: [-5.0, 0.0]
+    descend_knots: 81
+    lift_knots: 201
+    grip_settle_s: 0.9
+    lift_duration_s: 5.0
+  smaller_lower/original:
+    use_successful_joint_seeds: true
+    joint_limit_headroom_rad: 0.0
+    wrist_stop_backoff_rad: 0.005
+    approach_candidates: 8
+    pregrasp_clearances_m: [0.10, 0.07]
+    grasp_x_offsets_m: [-0.06, -0.03, -0.08]
+    grasp_pitches_deg: [-5.0, 0.0]
+    descend_knots: 101
+    lift_knots: 201
+    grip_settle_s: 0.9
+    lift_duration_s: 5.0
+  wider_taller/original:
+    use_successful_joint_seeds: true
+    joint_limit_headroom_rad: 0.0
+    wrist_stop_backoff_rad: 0.005
+    approach_candidates: 8
+    pregrasp_clearances_m: [0.10, 0.06]
+    grasp_x_offsets_m: [-0.06, -0.08]
+    grasp_pitches_deg: [-5.0, 0.0]
+    descend_knots: 101
+    lift_knots: 201
+    grip_settle_s: 0.9
+    lift_duration_s: 5.0
+  heavier/nvidia:
+    use_successful_joint_seeds: true
+    joint_limit_headroom_rad: 0.0
+    wrist_stop_backoff_rad: 0.005
+    approach_candidates: 6
+    pregrasp_clearances_m: [0.10, 0.07]
+    grasp_x_offsets_m: [-0.03, -0.06, 0.0]
+    grasp_pitches_deg: [-5.0, 0.0]
+    descend_knots: 81
+    lift_knots: 201
+    grip_settle_s: 1.2
+    lift_duration_s: 6.0
+    # Contact-based correction of measured undershoot, at most 15 mm extra.
+    lift_feedback_max_extra_m: 0.015

@@ -1,0 +1,16 @@
+{
+  "idx21_arm_l_joint1": -0.0839,
+  "idx22_arm_l_joint2": -1.1956,
+  "idx23_arm_l_joint3": 0.9379,
+  "idx24_arm_l_joint4": -0.9084,
+  "idx25_arm_l_joint5": -0.762,
+  "idx26_arm_l_joint6": 0.2439,
+  "idx27_arm_l_joint7": -0.7973,
+  "idx61_arm_r_joint1": -0.1176,
+  "idx62_arm_r_joint2": -1.3499,
+  "idx63_arm_r_joint3": -0.5719,
+  "idx64_arm_r_joint4": -0.5382,
+  "idx65_arm_r_joint5": 0.5989,
+  "idx66_arm_r_joint6": 0.2155,
+  "idx67_arm_r_joint7": 1.0293
+}

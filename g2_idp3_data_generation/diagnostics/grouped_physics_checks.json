@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "episodes": [
+    {
+      "scenario": "center",
+      "family": "original",
+      "clearance_m": 0.1,
+      "tcp_endpoint_error_m": 0.00014119647671903654,
+      "episode": "/home/administrator/Maneet/physical_ai/g2_idp3_data_generation/datasets/grouped_preflight/episodes/episode_000000"
+    },
+    {
+      "scenario": "center",
+      "family": "nvidia",
+      "clearance_m": 0.1,
+      "tcp_endpoint_error_m": 0.00017035641363345405,
+      "episode": "/home/administrator/Maneet/physical_ai/g2_idp3_data_generation/datasets/grouped_preflight/episodes/episode_000001"
+    },
+    {
+      "scenario": "higher_approach",
+      "family": "original",
+      "clearance_m": 0.18,
+      "tcp_endpoint_error_m": 0.00020921692346062182,
+      "episode": "/home/administrator/Maneet/physical_ai/g2_idp3_data_generation/datasets/grouped_preflight/episodes/episode_000002"
+    },
+    {
+      "scenario": "higher_approach",
+      "family": "nvidia",
+      "clearance_m": 0.18,
+      "tcp_endpoint_error_m": 0.00024058392867611325,
+      "episode": "/home/administrator/Maneet/physical_ai/g2_idp3_data_generation/datasets/grouped_preflight/episodes/episode_000003"
+    }
+  ]
+}

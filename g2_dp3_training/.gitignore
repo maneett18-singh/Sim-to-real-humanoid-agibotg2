@@ -1,0 +1,9 @@
+.venv/
+.cache/
+__pycache__/
+datasets/
+outputs/
+logs/
+vendor/
+*.pt
+diagnostics/*.so

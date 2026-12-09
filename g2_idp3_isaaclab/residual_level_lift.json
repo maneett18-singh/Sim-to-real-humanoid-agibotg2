@@ -1,0 +1,71 @@
+{
+  "training": {
+    "rollout_frames": 64,
+    "learning_rate": 0.0003,
+    "epochs": 4,
+    "minibatch": 128,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "entropy_weight": 0.002,
+    "residual_rad": 0.03,
+    "save_every_updates": 20,
+    "level_lift_progress": true
+  },
+  "imitation": {
+    "warmup_updates": 10,
+    "capacity_transitions": 32768,
+    "weight": 0.05
+  },
+  "randomization": {
+    "camera_position_m": 0.005,
+    "camera_angle_deg": 2.0,
+    "focal_fraction": 0.03,
+    "depth_noise_m": [
+      0.001,
+      0.003
+    ],
+    "dropout_fraction": 0.03,
+    "bin_mass_fraction": 0.2,
+    "part_mass_fraction": 0.1,
+    "friction_fraction": 0.2,
+    "restitution_max": 0.05,
+    "joint_damping_fraction": 0.1,
+    "joint_friction_fraction": 0.1,
+    "arm_limit_inset_deg": 1.0,
+    "delay_frames": 2,
+    "command_noise_rad": 0.005,
+    "joint_reading_bias_rad": 0.01,
+    "bin_translation_m": 0.012,
+    "bin_yaw_deg": 3.0,
+    "light_intensity": [
+      400,
+      1800
+    ],
+    "light_temperature_k": [
+      3500,
+      7500
+    ],
+    "light_angle_deg": 25,
+    "push_probability": 0,
+    "training_push_n": [
+      4.0,
+      7.0
+    ],
+    "training_push_time_s": [
+      2.5,
+      4.2
+    ],
+    "evaluation_push_n": 8.0,
+    "evaluation_push_time_s": 4.53,
+    "push_frames": 2
+  },
+  "suite": {
+    "num_envs": 4,
+    "nominal_updates": 16,
+    "mild_updates": 24,
+    "full_updates": 32,
+    "train_seed": 42,
+    "evaluation_seed": 9101
+  }
+}

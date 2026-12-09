@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "checks": [
+    "syntax",
+    "four reserved size scenes",
+    "four parts and 1kg controls",
+    "empty validation split",
+    "sequence shapes",
+    "300 full epochs without update cap",
+    "partial collection blocked"
+  ],
+  "pilot_frames": 2527,
+  "pilot_updates_per_epoch": 40,
+  "test_scenes": [
+    "/home/administrator/Maneet/physical_ai/g2_idp3_training/test_scenes/idp3_g2_grouped100_300epochs_v1/outer_size_00_original.json",
+    "/home/administrator/Maneet/physical_ai/g2_idp3_training/test_scenes/idp3_g2_grouped100_300epochs_v1/outer_size_01_original.json",
+    "/home/administrator/Maneet/physical_ai/g2_idp3_training/test_scenes/idp3_g2_grouped100_300epochs_v1/outer_size_02_nvidia.json",
+    "/home/administrator/Maneet/physical_ai/g2_idp3_training/test_scenes/idp3_g2_grouped100_300epochs_v1/outer_size_03_nvidia.json"
+  ]
+}
