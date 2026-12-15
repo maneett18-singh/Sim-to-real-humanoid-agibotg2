@@ -3,6 +3,7 @@
 # can keep their own repositories or local assets.
 /*
 !/.gitignore
+!/README.md
 !/g2_*/
 
 # Datasets, rollouts, previews, checkpoints, and training logs.
